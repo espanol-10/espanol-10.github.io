@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0B0E14">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B0E14'/%3E%3Crect x='6' y='6' width='52' height='52' rx='12' fill='%236C7CFF' fill-opacity='0.18' stroke='%236C7CFF' stroke-width='3'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='system-ui,sans-serif' font-size='26' font-weight='700' fill='%23F2F5FA'%3EES%3C/text%3E%3C/svg%3E">
+  <title>Іспанська мова · 10 клас</title>
+  <style>
+    :root {
+      --bg: #0B0E14;
+      --bg-elevated: #131823;
+      --bg-card: #181E2C;
+      --bg-chip: #21293B;
+      --bg-header: rgba(11, 14, 20, 0.92);
+      --border: #263045;
+      --border-strong: #374463;
+      --text: #F2F5FA;
+      --text-muted: #93A0B8;
+      --accent: #6C7CFF;
+      --accent-hover: #8290FF;
+      --accent-soft: rgba(108, 124, 255, 0.14);
+      --accent-border: rgba(108, 124, 255, 0.45);
+      --accent-shadow: rgba(108, 124, 255, 0.25);
+      --success: #10B981;
+      --success-soft: rgba(16, 185, 129, 0.14);
+      --success-border: rgba(16, 185, 129, 0.42);
+      --radius-md: 16px;
+      --radius-lg: 20px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.36);
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    [data-theme="light"] {
+      --bg: #F4F6FA;
+      --bg-elevated: #FFFFFF;
+      --bg-card: #FFFFFF;
+      --bg-chip: #EEF1F7;
+      --bg-header: rgba(244, 246, 250, 0.94);
+      --border: #DFE5F0;
+      --border-strong: #C5CFE0;
+      --text: #111827;
+      --text-muted: #526077;
+      --accent: #4F46E5;
+      --accent-hover: #4338CA;
+      --accent-soft: rgba(79, 70, 229, 0.10);
+      --accent-border: rgba(79, 70, 229, 0.35);
+      --accent-shadow: rgba(79, 70, 229, 0.22);
+      --success: #059669;
+      --success-soft: rgba(5, 150, 105, 0.12);
+      --success-border: rgba(5, 150, 105, 0.36);
+      --shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: var(--font-sans); }
+    body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+    button, a { font-family: inherit; -webkit-appearance: none; appearance: none; touch-action: manipulation; }
+
+    .app-header {
+      position: -webkit-sticky;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg-header);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .kicker {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+
+    .dot-online {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--success);
+      display: inline-block;
+    }
+
+    .title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .icon-btn:hover { border-color: var(--border-strong); }
+
+    .main-wrap {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+      flex: 1;
+    }
+
+    .intro-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+
+    .intro-box p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .lesson-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .lesson-card.featured {
+      border-color: var(--accent-border);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .badge.ready {
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid var(--success-border);
+    }
+
+    .lesson-title {
+      margin: 0 0 6px;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .lesson-desc {
+      margin: 0 0 14px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      flex: 1 1 200px;
+      min-height: 46px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: none;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 14.5px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 18px var(--accent-shadow);
+    }
+
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .btn-secondary {
+      flex: 0 1 auto;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-chip);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-secondary:hover { border-color: var(--border-strong); }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div>
+        <div class="kicker"><span class="dot-online"></span> 10 клас · Іспанська мова</div>
+        <h1 class="title">Інтерактивні уроки</h1>
+      </div>
+      <button id="themeBtn" class="icon-btn" type="button" aria-label="Перемкнути тему">
+        <svg id="themeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <div class="intro-box">
+      <p>Кожен урок відкривається миттєво в будь-якому мобільному чи десктопному браузері (включно з переходами прямо з Telegram), а також його можна зберегти на пристрій для роботи в авіарежимі 100% офлайн.</p>
+    </div>
+
+    <div class="cards">
+      <section class="lesson-card featured">
+        <div class="card-top">
+          <span class="badge">Урок 22 · Новий</span>
+          <span class="badge ready">Мобільний формат</span>
+        </div>
+        <h2 class="lesson-title">Розподіл хатніх обов'язків у родині</h2>
+        <p class="lesson-desc">Super 7 (хатні справи та вирази згоди), опорний діалог, Тренажер А0/А1 з дієсловом hacer і Pretérito Perfecto, 4 вправи Libro та Бліц-зріз.</p>
+        <div class="btn-row">
+          <a class="btn-primary" href="./urok_22.html">Відкрити Урок 22 →</a>
+          <a class="btn-secondary" href="./urok_22.html" download="urok_22.html">Скачати для офлайну</a>
+        </div>
+      </section>
+
+      <section class="lesson-card featured">
+        <div class="card-top">
+          <span class="badge">Урок 21 · Новий</span>
+          <span class="badge ready">Мобільний формат</span>
+        </div>
+        <h2 class="lesson-title">Мій дім та моя кімната</h2>
+        <p class="lesson-desc">Super 7 (кімнати, меблі, прийменники місця), текст Mi piso, Тренажер А0/А1 на hay/está/es, ментальна карта та Бліц-зріз на 10 питань.</p>
+        <div class="btn-row">
+          <a class="btn-primary" href="./urok_21.html">Відкрити Урок 21 →</a>
+          <a class="btn-secondary" href="./urok_21.html" download="urok_21.html">Скачати для офлайну</a>
+        </div>
+      </section>
+
+      <section class="lesson-card">
+        <div class="card-top">
+          <span class="badge">Урок 12</span>
+          <span class="badge ready">Мобільний формат</span>
+        </div>
+        <h2 class="lesson-title">Світ професій та місця роботи</h2>
+        <p class="lesson-desc">Super 7 (8 карток з озвученням es-ES), Тренажер А0/А1 без списування, 4 вправи Libro de Ejercicios та Бліц-зріз із таймером.</p>
+        <div class="btn-row">
+          <a class="btn-primary" href="./urok_12.html">Відкрити Урок 12 →</a>
+          <a class="btn-secondary" href="./urok_12.html" download="urok_12.html">Скачати для офлайну</a>
+        </div>
+      </section>
+
+      <section class="lesson-card">
+        <div class="card-top">
+          <span class="badge">Урок 11</span>
+          <span class="badge ready">Мобільний формат</span>
+        </div>
+        <h2 class="lesson-title">Шкільний простір та предмети класного вжитку</h2>
+        <p class="lesson-desc">Слова Super 7, текст En la escuela, Тренажер А0/А1 з артиклями та Бліц-зріз на 10 питань.</p>
+        <div class="btn-row">
+          <a class="btn-primary" href="./urok_11.html">Відкрити Урок 11 →</a>
+          <a class="btn-secondary" href="./urok_11.html" download="urok_11.html">Скачати для офлайну</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var memStore = {};
+      function safeGet(k, defVal) {
+        try {
+          var v = window.localStorage.getItem(k);
+          return v !== null ? v : defVal;
+        } catch (e) {
+          return Object.prototype.hasOwnProperty.call(memStore, k) ? memStore[k] : defVal;
+        }
+      }
+      function safeSet(k, v) {
+        memStore[k] = String(v);
+        try { window.localStorage.setItem(k, String(v)); } catch (e) {}
+      }
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", theme === "light" ? "#F4F6FA" : "#0B0E14");
+      }
+      function init() {
+        var theme = safeGet("portal_theme_v1", "dark");
+        if (theme !== "dark" && theme !== "light") theme = "dark";
+        applyTheme(theme);
+        var btn = document.getElementById("themeBtn");
+        if (btn) {
+          btn.onclick = function () {
+            theme = theme === "dark" ? "light" : "dark";
+            safeSet("portal_theme_v1", theme);
+            applyTheme(theme);
+          };
+        }
+      }
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
