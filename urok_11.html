@@ -1,0 +1,4881 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0B0E14">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%236C7CFF'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='28' fill='white'%3E11%3C/text%3E%3C/svg%3E">
+  <title>Іспанська · 10 клас · Урок 11</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS — Minimalist Teen UI (Dark & Light Themes, Zero External Assets)
+       ========================================================================== */
+    :root {
+      --bg: #0B0E14;
+      --bg-header: rgba(11, 14, 20, 0.90);
+      --bg-nav: rgba(19, 24, 35, 0.94);
+      --bg-elevated: #131823;
+      --bg-card: #181E2C;
+      --bg-chip: #21293B;
+      --bg-chip-hover: #2A344B;
+      --border: #263045;
+      --border-strong: #374463;
+      --text: #F2F5FA;
+      --text-muted: #93A0B8;
+      --text-subtle: #687691;
+      --accent: #6C7CFF;
+      --accent-hover: #8290FF;
+      --accent-soft: rgba(108, 124, 255, 0.14);
+      --accent-border: rgba(108, 124, 255, 0.45);
+      --accent-shadow: rgba(108, 124, 255, 0.35);
+      --accent-pulse: rgba(108, 124, 255, 0.55);
+      --accent-tint: rgba(108, 124, 255, 0.13);
+      --accent-text: #FFFFFF;
+      --success: #10B981;
+      --success-soft: rgba(16, 185, 129, 0.14);
+      --success-border: rgba(16, 185, 129, 0.48);
+      --success-tint: rgba(16, 185, 129, 0.10);
+      --warning: #F59E0B;
+      --warning-soft: rgba(245, 158, 11, 0.15);
+      --warning-border: rgba(245, 158, 11, 0.45);
+      --danger: #F43F5E;
+      --danger-soft: rgba(244, 63, 94, 0.15);
+      --danger-border: rgba(244, 63, 94, 0.48);
+      --wm-color: rgba(242, 245, 250, 0.085);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --nav-height: 70px;
+    }
+
+    [data-theme="light"] {
+      --bg: #F4F6FA;
+      --bg-header: rgba(244, 246, 250, 0.90);
+      --bg-nav: rgba(255, 255, 255, 0.94);
+      --bg-elevated: #FFFFFF;
+      --bg-card: #FFFFFF;
+      --bg-chip: #EEF1F7;
+      --bg-chip-hover: #E2E7F1;
+      --border: #DFE5F0;
+      --border-strong: #C5CFE0;
+      --text: #111827;
+      --text-muted: #526077;
+      --text-subtle: #7B889E;
+      --accent: #4F46E5;
+      --accent-hover: #4338CA;
+      --accent-soft: rgba(79, 70, 229, 0.10);
+      --accent-border: rgba(79, 70, 229, 0.40);
+      --accent-shadow: rgba(79, 70, 229, 0.28);
+      --accent-pulse: rgba(79, 70, 229, 0.48);
+      --accent-tint: rgba(79, 70, 229, 0.09);
+      --accent-text: #FFFFFF;
+      --success: #059669;
+      --success-soft: rgba(5, 150, 105, 0.11);
+      --success-border: rgba(5, 150, 105, 0.45);
+      --success-tint: rgba(5, 150, 105, 0.08);
+      --warning: #D97706;
+      --warning-soft: rgba(217, 119, 6, 0.12);
+      --warning-border: rgba(217, 119, 6, 0.42);
+      --danger: #E11D48;
+      --danger-soft: rgba(225, 29, 72, 0.10);
+      --danger-border: rgba(225, 29, 72, 0.42);
+      --wm-color: rgba(17, 24, 39, 0.075);
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.45;
+      min-height: 100%;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      color: inherit;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      touch-action: manipulation;
+    }
+
+    /* ==========================================================================
+       APP SHELL (Mobile-first)
+       ========================================================================== */
+    .app-shell {
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: calc(var(--nav-height) + env(safe-area-inset-bottom, 12px) + 20px);
+    }
+
+    /* Sticky Header */
+    .top-header {
+      position: -webkit-sticky;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-header);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px 14px;
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .lesson-identity {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .lesson-kicker {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .lesson-kicker .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 99px;
+      background: var(--success);
+    }
+
+    .teacher-pill {
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid var(--success-border);
+    }
+
+    .lesson-title {
+      margin: 2px 0 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--text);
+      transition: transform 0.12s ease, border-color 0.2s ease, background-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.94);
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-strong);
+    }
+
+    .teacher-btn {
+      color: var(--text-subtle);
+      opacity: 0.72;
+    }
+
+    .teacher-btn:hover {
+      opacity: 1;
+      color: var(--text);
+    }
+
+    .teacher-btn.unlocked {
+      background: var(--success-soft);
+      border-color: var(--success-border);
+      color: var(--success);
+      opacity: 1;
+    }
+
+    /* Level Switcher (Segmented Control) */
+    .level-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 14px;
+    }
+
+    .level-btn {
+      height: 42px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .level-btn .level-pill {
+      font-size: 11px;
+      font-family: var(--font-mono);
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--bg-chip);
+      color: var(--text-muted);
+    }
+
+    .level-btn.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      box-shadow: 0 4px 12px var(--accent-shadow);
+    }
+
+    .level-btn.active .level-pill {
+      background: rgba(255, 255, 255, 0.2);
+      color: #FFFFFF;
+    }
+
+    /* Main Content */
+    .main-content {
+      flex: 1;
+      padding: 18px 16px 24px;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeUp 0.2s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Common Cards & Controls */
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+
+    .section-sub {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .card + .card {
+      margin-top: 14px;
+    }
+
+    .btn-primary, .btn-secondary, .btn-ghost {
+      width: 100%;
+      min-height: 52px;
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-size: 15.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.12s ease, background-color 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-primary:active, .btn-secondary:active, .btn-ghost:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-secondary {
+      background: var(--bg-chip);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-chip-hover);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px dashed var(--border-strong);
+      min-height: 44px;
+      font-size: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      background: var(--bg-chip);
+      color: var(--text-muted);
+    }
+
+    .badge.accent { background: var(--accent-soft); color: var(--accent); }
+    .badge.success { background: var(--success-soft); color: var(--success); }
+    .badge.warning { background: var(--warning-soft); color: var(--warning); }
+    .badge.danger { background: var(--danger-soft); color: var(--danger); }
+
+    /* ==========================================================================
+       TAB 1: FLASHCARDS (SUPER 7) + LESSON REFERENCE
+       ========================================================================== */
+    .vocab-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .view-toggle {
+      display: inline-flex;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .view-toggle button {
+      padding: 6px 11px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .view-toggle button.active {
+      background: var(--bg-chip-hover);
+      color: var(--text);
+    }
+
+    /* Grid Mode */
+    .flashcard-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 350px) {
+      .flashcard-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .flip-card {
+      -webkit-perspective: 900px;
+      perspective: 900px;
+      min-height: 172px;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 172px;
+      -webkit-transform-style: preserve-3d;
+      transform-style: preserve-3d;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .flip-card.flipped .flip-card-inner {
+      -webkit-transform: rotateY(180deg);
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+    }
+
+    .flip-front {
+      -webkit-transform: rotateY(0deg);
+      transform: rotateY(0deg);
+    }
+
+    .flip-card.learned .flip-face {
+      border-color: var(--success-border);
+    }
+
+    .flip-back {
+      -webkit-transform: rotateY(180deg);
+      transform: rotateY(180deg);
+      background: var(--bg-card);
+      background: linear-gradient(155deg, var(--bg-card), var(--accent-tint));
+      border-color: var(--accent-border);
+    }
+
+    .flip-card:not(.flipped) .flip-back {
+      pointer-events: none;
+    }
+
+    .flip-card.flipped .flip-front {
+      pointer-events: none;
+    }
+
+    .card-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .card-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-subtle);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .audio-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.12s ease, background-color 0.2s ease;
+    }
+
+    .audio-btn:active {
+      transform: scale(0.9);
+    }
+
+    .audio-btn.speaking {
+      background: var(--accent);
+      color: #FFFFFF;
+      animation: pulseRing 0.9s infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 var(--accent-pulse); }
+      100% { box-shadow: 0 0 0 10px transparent; }
+    }
+
+    .word-es {
+      font-size: 16.5px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 8px 0 4px;
+      line-height: 1.22;
+      overflow-wrap: break-word;
+    }
+
+    .word-ua {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 4px 0;
+      line-height: 1.25;
+      overflow-wrap: break-word;
+    }
+
+    .word-example {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.35;
+      overflow-wrap: break-word;
+    }
+
+    .card-hint-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--text-subtle);
+    }
+
+    .learned-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 99px;
+      border: 1.5px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: transparent;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .flip-card.learned .learned-dot {
+      background: var(--success);
+      border-color: var(--success);
+      color: #FFFFFF;
+    }
+
+    /* Single-Card Focus Mode */
+    .focus-card-wrap .flip-card,
+    .focus-card-wrap .flip-card-inner {
+      min-height: 240px;
+    }
+
+    .focus-card-wrap .word-es {
+      font-size: 24px;
+      text-align: center;
+      margin: 14px 0 6px;
+    }
+
+    .focus-card-wrap .word-ua {
+      font-size: 24px;
+      text-align: center;
+    }
+
+    .focus-card-wrap .word-example {
+      font-size: 14.5px;
+      text-align: center;
+    }
+
+    .focus-controls {
+      display: grid;
+      grid-template-columns: 56px 1fr 56px;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .focus-controls .btn-secondary {
+      min-height: 52px;
+      padding: 0;
+    }
+
+    .dots-strip {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 14px;
+    }
+
+    .dots-strip button {
+      width: 24px;
+      height: 6px;
+      border-radius: 99px;
+      background: var(--border-strong);
+      transition: background-color 0.2s ease, width 0.2s ease;
+    }
+
+    .dots-strip button.active {
+      background: var(--accent);
+      width: 36px;
+    }
+
+    .dots-strip button.learned {
+      background: var(--success);
+    }
+
+    /* Reference Accordion (Textbook & Classroom Phrases) */
+    .ref-accordion {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    details.ref-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    details.ref-box summary {
+      list-style: none;
+      padding: 14px 16px;
+      font-size: 14.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+
+    details.ref-box summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.ref-box summary::marker {
+      content: "";
+      display: none;
+    }
+
+    details.ref-box summary .chevron {
+      color: var(--text-muted);
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    details.ref-box[open] summary .chevron {
+      transform: rotate(180deg);
+    }
+
+    .ref-body {
+      padding: 0 16px 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .phrase-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .phrase-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .phrase-es {
+      font-weight: 600;
+      font-size: 14.5px;
+    }
+
+    .phrase-ua {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .reading-passage {
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      font-size: 14.5px;
+      line-height: 1.6;
+    }
+
+    .vocab-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .vocab-pill-btn {
+      padding: 7px 11px;
+      border-radius: 10px;
+      background: var(--bg-chip);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      text-align: left;
+    }
+
+    .vocab-pill-btn span.ua {
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    /* ==========================================================================
+       TAB 2: TRAINER (A0 TIMED & A1 CONSTRUCTOR)
+       ========================================================================== */
+    .no-copy {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+
+    .timer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: var(--bg-chip);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .timer-pill.warn {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border-color: var(--warning-border);
+    }
+
+    .timer-pill.crit {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    .progress-track {
+      height: 6px;
+      border-radius: 99px;
+      background: var(--bg-chip);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: var(--accent);
+      transition: width 0.12s linear, background-color 0.2s ease;
+    }
+
+    .progress-fill.warn { background: var(--warning); }
+    .progress-fill.crit { background: var(--danger); }
+
+    .task-sentence {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.4;
+      margin: 10px 0 16px;
+      letter-spacing: -0.015em;
+    }
+
+    .blank-slot {
+      display: inline-block;
+      min-width: 82px;
+      padding: 2px 10px;
+      margin: 0 4px;
+      border-radius: 8px;
+      border: 2px dashed var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .choice-btn {
+      min-height: 60px;
+      border-radius: 14px;
+      background: var(--bg-chip);
+      border: 1.5px solid var(--border);
+      font-size: 16px;
+      line-height: 1.25;
+      overflow-wrap: break-word;
+      font-weight: 700;
+      color: var(--text);
+      padding: 12px;
+      transition: all 0.15s ease;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .choice-btn.correct {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .choice-btn.wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    /* Word-block Builder */
+    .answer-zone {
+      min-height: 66px;
+      padding: 10px;
+      border-radius: 14px;
+      background: var(--bg-elevated);
+      border: 1.5px dashed var(--border-strong);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .answer-zone.filled {
+      border-style: solid;
+      border-color: var(--accent);
+    }
+
+    .answer-placeholder {
+      font-size: 13.5px;
+      color: var(--text-subtle);
+      padding: 6px 4px;
+    }
+
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .word-chip {
+      min-height: 44px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      background: var(--bg-chip);
+      border: 1px solid var(--border-strong);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      transition: transform 0.1s ease, opacity 0.15s ease, background-color 0.15s ease;
+    }
+
+    .word-chip:active {
+      transform: scale(0.95);
+    }
+
+    .word-chip.used {
+      opacity: 0.28;
+      pointer-events: none;
+    }
+
+    .word-chip.placed {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .feedback-banner {
+      margin-top: 14px;
+      padding: 13px 14px;
+      border-radius: 13px;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .feedback-banner.ok {
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid var(--success-border);
+    }
+
+    .feedback-banner.bad {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
+    }
+
+    .feedback-banner .sub {
+      color: var(--text);
+      font-weight: 500;
+      font-size: 13.5px;
+    }
+
+    .row-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    /* A1 Constructor */
+    .a1-sentence-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px;
+      margin-bottom: 12px;
+      transition: border-color 0.2s ease;
+    }
+
+    .a1-sentence-card.valid {
+      border-color: var(--success-border);
+    }
+
+    .a1-sentence-card.invalid {
+      border-color: var(--danger-border);
+    }
+
+    .a1-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .a1-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .a1-prompt {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+    }
+
+    .a1-input {
+      width: 100%;
+      min-height: 48px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: var(--bg-elevated);
+      border: 1.5px solid var(--border);
+      font-size: 16px;
+      color: var(--text);
+      resize: none;
+      outline: none;
+      transition: border-color 0.18s ease;
+    }
+
+    .a1-input:focus {
+      border-color: var(--accent);
+    }
+
+    .helper-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 9px;
+    }
+
+    .helper-chip {
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--bg-chip);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .helper-chip:active {
+      transform: scale(0.95);
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .rule-checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .rule-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--bg-elevated);
+      color: var(--text-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .rule-pill.met {
+      background: var(--success-soft);
+      color: var(--success);
+      border-color: var(--success-border);
+    }
+
+    .rule-error-msg {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: var(--danger-soft);
+      border: 1px solid var(--danger-border);
+      color: var(--danger);
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .compiled-text-box {
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      background: linear-gradient(155deg, var(--bg-card), var(--success-tint));
+      border: 1.5px solid var(--success-border);
+    }
+
+    /* Bonus Libro de Ejercicios inside Tab 2 */
+    .mini-article-row {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mini-article-row:last-child {
+      border-bottom: none;
+    }
+
+    .mini-art-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .mini-art-btn {
+      min-width: 72px;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 9px;
+      background: var(--bg-chip);
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .mini-art-btn.correct {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .mini-art-btn.wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    /* ==========================================================================
+       TAB 3: BLITZ QUIZ & TEACHER VERIFICATION SCREEN
+       ========================================================================== */
+    .text-input {
+      width: 100%;
+      height: 48px;
+      padding: 0 14px;
+      border-radius: 12px;
+      background: var(--bg-elevated);
+      border: 1.5px solid var(--border);
+      font-size: 16px;
+      outline: none;
+      margin-top: 6px;
+    }
+
+    .text-input:focus {
+      border-color: var(--accent);
+    }
+
+    .quiz-option-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .quiz-opt {
+      width: 100%;
+      min-height: 54px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: var(--bg-chip);
+      border: 1.5px solid var(--border);
+      text-align: left;
+      font-size: 15.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: all 0.14s ease;
+    }
+
+    .quiz-opt.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .quiz-opt .radio-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 99px;
+      border: 2px solid var(--border-strong);
+      flex-shrink: 0;
+    }
+
+    .quiz-opt.selected .radio-dot {
+      border-color: var(--accent);
+      background: var(--accent);
+      box-shadow: inset 0 0 0 4px var(--bg-card);
+    }
+
+    /* Teacher Verification Result Card */
+    .result-pass {
+      position: relative;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      background: var(--bg-card);
+      background: linear-gradient(160deg, var(--bg-card) 0%, var(--accent-tint) 100%);
+      border: 1.5px solid var(--accent-border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .live-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .live-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 99px;
+      background: var(--success);
+      animation: blink 1.4s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+
+    .grade-hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .grade-metric {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .grade-metric .num {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .grade-metric .lbl {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .code-box {
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 13px 14px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .code-box .code-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-subtle);
+      margin-bottom: 4px;
+    }
+
+    .code-box .code-value {
+      font-family: var(--font-mono);
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      word-break: break-all;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .meta-item {
+      background: var(--bg-elevated);
+      border-radius: 10px;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+    }
+
+    .meta-item span {
+      display: block;
+      font-size: 11px;
+      color: var(--text-subtle);
+    }
+
+    .meta-item strong {
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .review-item {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13.5px;
+    }
+
+    .review-item:last-child {
+      border-bottom: none;
+    }
+
+    /* ==========================================================================
+       BOTTOM NAVIGATION (Mobile-first Thumb Zone)
+       ========================================================================== */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      -webkit-transform: translateX(-50%);
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 520px;
+      z-index: 50;
+      background: var(--bg-nav);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border);
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .nav-btn {
+      min-height: 54px;
+      border-radius: 13px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      color: var(--text-muted);
+      font-size: 11.5px;
+      font-weight: 600;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .nav-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      -webkit-transform: translateX(-50%) translateY(-20px);
+      transform: translateX(-50%) translateY(-20px);
+      z-index: 100;
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      max-width: calc(100% - 32px);
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      -webkit-transform: translateX(-50%) translateY(0);
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .muted { color: var(--text-muted); }
+    .mt-12 { margin-top: 12px; }
+    .mt-16 { margin-top: 16px; }
+    .hidden { display: none !important; }
+
+    /* ==========================================================================
+       DYNAMIC WATERMARK, STUDENT PRIVACY & TEACHER MODE MODAL
+       ========================================================================== */
+    .dynamic-watermark {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 90;
+      overflow: hidden;
+      pointer-events: none;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+
+    .wm-grid {
+      position: absolute;
+      top: -35%;
+      left: -35%;
+      width: 170%;
+      height: 170%;
+      display: flex;
+      flex-wrap: wrap;
+      align-content: space-around;
+      justify-content: space-around;
+      gap: 38px 28px;
+      -webkit-transform: translate(0px, 0px) rotate(-26deg);
+      transform: translate(0px, 0px) rotate(-26deg);
+      -webkit-transition: -webkit-transform 0.8s ease;
+      transition: transform 0.8s ease;
+    }
+
+    .wm-item {
+      white-space: nowrap;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--wm-color);
+    }
+
+    body.teacher-mode #dynamicWatermark {
+      display: none !important;
+    }
+
+    .review-item-compact {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .review-q-num {
+      font-weight: 600;
+      font-size: 13.5px;
+      color: var(--text);
+    }
+
+    .review-status {
+      font-weight: 700;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .review-status.ok { color: var(--success); }
+    .review-status.bad { color: var(--danger); }
+
+    .teacher-review-banner {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--success-soft);
+      border: 1px solid var(--success-border);
+      color: var(--success);
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .teacher-inline-btn {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--success-border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .student-lock-note {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin: 10px 0 0;
+      line-height: 1.45;
+    }
+
+    .pin-modal-backdrop {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 120;
+      background: rgba(6, 9, 15, 0.72);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .pin-modal-card {
+      width: 100%;
+      max-width: 380px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .pin-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .pin-modal-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .pin-close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--bg-chip);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 20px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .pin-modal-desc {
+      margin: 0 0 12px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .pin-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .pin-input {
+      font-size: 16px;
+      letter-spacing: 0.12em;
+    }
+
+    .pin-error {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--danger-soft);
+      border: 1px solid var(--danger-border);
+      color: var(--danger);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .pin-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .pin-actions button {
+      flex: 1;
+    }
+
+    .print-block-notice {
+      display: none;
+    }
+
+    .cooldown-box {
+      margin-top: 14px;
+      padding: 13px 14px;
+      border-radius: 14px;
+      background: var(--warning-soft);
+      border: 1px solid var(--warning-border);
+      color: var(--text);
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+
+    .cooldown-box strong {
+      color: var(--warning);
+    }
+
+    .cooldown-timer {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--warning);
+      padding: 2px 8px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--warning-border);
+      margin-left: 4px;
+    }
+
+    .name-error-msg {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--danger-soft);
+      border: 1px solid var(--danger-border);
+      color: var(--danger);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .reset-lock-card {
+      margin-top: 16px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--accent-border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .reset-lock-title {
+      margin: 0 0 6px;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .reset-lock-desc {
+      margin: 0 0 12px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .attempt-history-list {
+      margin: 12px 0;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+    }
+
+    .attempt-history-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .attempt-history-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .attempt-history-row:first-child {
+      padding-top: 0;
+    }
+
+    .reset-status-box {
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 1.45;
+      margin-bottom: 12px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--text);
+    }
+
+    .reset-status-box.ok {
+      background: var(--success-soft);
+      border-color: var(--success-border);
+    }
+
+    .reset-status-box.err {
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+    }
+
+    .reset-status-box.warn {
+      background: var(--warning-soft);
+      border-color: var(--warning-border);
+    }
+
+    .reset-pin-input {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-align: center;
+    }
+
+    @media print {
+      body:not(.teacher-mode) {
+        background: #FFFFFF !important;
+        color: #111827 !important;
+      }
+
+      body:not(.teacher-mode) .app-shell,
+      body:not(.teacher-mode) .bottom-nav,
+      body:not(.teacher-mode) .toast,
+      body:not(.teacher-mode) .pin-modal-backdrop,
+      body:not(.teacher-mode) #dynamicWatermark,
+      body:not(.teacher-mode) #jsGuardBanner {
+        display: none !important;
+      }
+
+      body:not(.teacher-mode) .print-block-notice {
+        display: block !important;
+        padding: 40px 24px;
+        text-align: center;
+        color: #111827;
+        background: #FFFFFF;
+        font-family: var(--font-sans);
+      }
+
+      body.teacher-mode #dynamicWatermark,
+      body.teacher-mode .bottom-nav,
+      body.teacher-mode .toast,
+      body.teacher-mode .pin-modal-backdrop,
+      body.teacher-mode .print-block-notice,
+      body.teacher-mode #jsGuardBanner {
+        display: none !important;
+      }
+
+      body.teacher-mode .app-shell {
+        max-width: 100%;
+        padding-bottom: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="jsGuardBanner" style="max-width:520px;margin:12px auto 0;padding:14px 16px;border-radius:14px;background:#F59E0B;color:#111827;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;font-size:13.5px;line-height:1.45;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,0.28);">
+    ⚠️ <strong>Відкрито в переглядачі без JavaScript (Telegram / HTML Viewer / Quick Look).</strong><br>
+    Через це кнопки та перемикачі зараз неактивні. Натисніть <strong>⋮ / Поділитися → Зберегти у «Файли» / «Завантаження»</strong> та відкрийте цей файл у браузері <strong>Chrome</strong>, <strong>Safari</strong> або <strong>Firefox</strong>.
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="dynamicWatermark" class="dynamic-watermark" aria-hidden="true"></div>
+  <div id="printBlockNotice" class="print-block-notice" aria-hidden="true">
+    <h2>Друк та збереження в PDF вимкнено</h2>
+    <p>У режимі учня друк сторінки недоступний. Для друку матеріалів активуйте режим учителя за PIN-кодом.</p>
+  </div>
+
+  <div id="pinModalBackdrop" class="pin-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle" aria-hidden="true">
+    <div class="pin-modal-card">
+      <div class="pin-modal-head">
+        <h3 id="pinModalTitle" class="pin-modal-title">Режим учителя</h3>
+        <button id="pinCloseBtn" class="pin-close-btn" type="button" aria-label="Закрити">&times;</button>
+      </div>
+      <p class="pin-modal-desc">Введіть PIN-код учителя, щоб відкрити повний розбір відповідей, пояснення в тренажері та прибрати водяний знак.</p>
+      <div class="pin-form">
+        <label for="pinInput" class="pin-label">PIN-код</label>
+        <input id="pinInput" class="text-input pin-input" type="password" inputmode="numeric" autocomplete="off" maxlength="20" placeholder="Введіть PIN-код">
+        <div id="pinErrorMsg" class="pin-error hidden" role="alert"></div>
+        <div class="pin-actions">
+          <button id="pinCancelBtn" class="btn-secondary" type="button">Скасувати</button>
+          <button id="pinSubmitBtn" class="btn-primary" type="button">Розблокувати</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <!-- TOP STICKY BAR -->
+    <header class="top-header">
+      <div class="header-row">
+        <div class="lesson-identity">
+          <div class="lesson-kicker">
+            <span class="dot" aria-hidden="true"></span>
+            <span id="hdrKicker">10 клас · Урок 11 · Офлайн</span>
+            <span id="teacherBadge" class="teacher-pill hidden">Учитель</span>
+          </div>
+          <h1 id="hdrTitle" class="lesson-title">Шкільний простір та предмети класного вжитку</h1>
+        </div>
+        <div class="header-actions">
+          <button id="teacherBtn" class="icon-btn teacher-btn" type="button" aria-label="Режим учителя" title="Режим учителя">
+            <svg id="teacherIcon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+          </button>
+          <button id="themeToggle" class="icon-btn" type="button" aria-label="Перемкнути тему">
+            <svg id="themeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- LEVEL SWITCHER: СТАРТ (А0) / БАЗА (А1) -->
+      <div class="level-switcher" role="tablist" aria-label="Рівень складності">
+        <button id="lvlA0" class="level-btn active" type="button" role="tab" aria-selected="true">
+          <span>Старт</span>
+          <span class="level-pill">А0</span>
+        </button>
+        <button id="lvlA1" class="level-btn" type="button" role="tab" aria-selected="false">
+          <span>База</span>
+          <span class="level-pill">А1</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      <!-- TAB 1: СЛОВА (SUPER 7) -->
+      <section id="tab-vocab" class="tab-panel active" aria-label="Слова Super 7">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Слова (Super 7)</h2>
+            <p class="section-sub">Натисни на картку для перекладу · динамік озвучує (es-ES)</p>
+          </div>
+          <span id="learnedCounter" class="badge accent">0 / 8</span>
+        </div>
+
+        <div class="vocab-toolbar">
+          <div class="view-toggle" role="group" aria-label="Вигляд карток">
+            <button id="viewGridBtn" class="active" type="button">Усі 8</button>
+            <button id="viewSingleBtn" type="button">По одній</button>
+          </div>
+          <button id="resetCardsBtn" class="badge" type="button">Скинути прогрес</button>
+        </div>
+
+        <div id="vocabContainer"></div>
+
+        <!-- Textbook Materials Accordion (directly from baza_zavdan_10_klas_uroky_11_25.md) -->
+        <div id="referenceContainer" class="ref-accordion"></div>
+      </section>
+
+      <!-- TAB 2: ТРЕНАЖЕР (БЕЗ СПИСУВАННЯ) -->
+      <section id="tab-trainer" class="tab-panel" aria-label="Тренажер без списування">
+        <div id="trainerContainer"></div>
+      </section>
+
+      <!-- TAB 3: 5-ХВИЛИННИЙ БЛІЦ-ЗРІЗ -->
+      <section id="tab-blitz" class="tab-panel" aria-label="5-хвилинний бліц-зріз">
+        <div id="blitzContainer"></div>
+      </section>
+    </main>
+
+    <!-- BOTTOM TAB BAR -->
+    <nav class="bottom-nav" aria-label="Навігація по уроку">
+      <button class="nav-btn active" data-tab="vocab" type="button">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="16" rx="3"></rect>
+          <path d="M7 9h10M7 13h6"></path>
+        </svg>
+        <span>Слова</span>
+      </button>
+      <button class="nav-btn" data-tab="trainer" type="button">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+        </svg>
+        <span>Тренажер</span>
+      </button>
+      <button class="nav-btn" data-tab="blitz" type="button">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="13" r="8"></circle>
+          <path d="M12 9v4l2.5 1.5M9 2h6"></path>
+        </svg>
+        <span>Бліц-зріз</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       LESSON_DATA — ЄДИНЕ ДЖЕРЕЛО ДАНИХ УРОКУ
+       Щоб клонувати додаток для уроків 12–25, достатньо змінити цей об'єкт.
+       Усі тексти, вправи та бліц-зріз узяті з baza_zavdan_10_klas_uroky_11_25.md
+       та plan_10_klas_ispanska_mova_1_semestr.xlsx.
+       ========================================================================== */
+    const LESSON_DATA = {
+      meta: {
+        lessonNumber: 11,
+        grade: "10 клас",
+        semester: "І семестр",
+        module: "Школа, вивчення мов і професії",
+        title: "Шкільний простір та предмети класного вжитку",
+        sources: "Nuevo Prisma A1 (U.1) · В. Редько (7 кл.) · Libro de Ejercicios",
+        homeTask: "Опис класу (hay / no hay, U.1)",
+        speechLang: "es-ES",
+        a0TaskTimerSec: 15,
+        blitzDurationSec: 90,
+        blitzAttemptDurations: [90, 75, 60],
+        blitzMaxAttempts: 3,
+        blitzCooldownSec: 90,
+        blitzResetEndpoint: "/api/blitz-reset",
+        blitzGasEndpoint: "https://script.google.com/macros/s/AKfycbzGMFFGL4Woz7virj5AQZ26lZ6Q78lr_4MEdDQpNng9p_r-9EiIx6CPPSk6CrlK0cGvtQ/exec"
+      },
+
+      /* 8 інтерактивних флеш-карток (Вкладка 1) */
+      super7: [
+        {
+          id: "pizarra",
+          es: "la pizarra",
+          ua: "класна дошка",
+          tag: "іменник · ж.р.",
+          example: "En mi clase hay una pizarra."
+        },
+        {
+          id: "mesa",
+          es: "la mesa",
+          ua: "стіл / парта",
+          tag: "іменник · ж.р.",
+          example: "Sobre la mesa del profesor hay un ordenador."
+        },
+        {
+          id: "libro_digital",
+          es: "el libro digital",
+          ua: "електронний підручник",
+          tag: "іменник · ч.р.",
+          example: "En clase usamos el libro digital."
+        },
+        {
+          id: "tableta",
+          es: "la tableta",
+          ua: "планшет",
+          tag: "іменник · ж.р.",
+          example: "En mi mochila no hay una tableta."
+        },
+        {
+          id: "diccionario",
+          es: "el diccionario",
+          ua: "словник",
+          tag: "іменник · ч.р.",
+          example: "En mi mochila hay un diccionario y un cuaderno."
+        },
+        {
+          id: "mochila",
+          es: "la mochila",
+          ua: "рюкзак",
+          tag: "іменник · ж.р.",
+          example: "Mi mochila es azul y moderna."
+        },
+        {
+          id: "hay",
+          es: "hay",
+          ua: "є / мається",
+          tag: "Super 7 · дієслово",
+          example: "En la clase hay muchos alumnos."
+        },
+        {
+          id: "no_hay",
+          es: "no hay",
+          ua: "немає",
+          tag: "Super 7 · заперечення",
+          example: "En nuestra clase no hay un elefante."
+        }
+      ],
+
+      /* Опорні матеріали з підручників (baza_zavdan_10_klas_uroky_11_25.md) */
+      reference: {
+        classroomPhrases: [
+          { es: "Vamos a empezar la clase.", ua: "Починаймо урок." },
+          { es: "Leed el texto.", ua: "Прочитайте текст." },
+          { es: "Escribid en los cuadernos.", ua: "Напишіть у зошитах." },
+          { es: "Practicad en parejas.", ua: "Поспілкуйтеся / попрацюйте у парах." },
+          { es: "Completad las frases.", ua: "Доповніть речення." },
+          { es: "Relacionad las palabras con su traducción.", ua: "З'єднайте слова з їхнім перекладом." },
+          { es: "Según el modelo.", ua: "За зразком." }
+        ],
+        extraVocab: [
+          { es: "la clase", ua: "клас / кабінет" },
+          { es: "el libro", ua: "книга / підручник" },
+          { es: "el bolígrafo", ua: "ручка" },
+          { es: "el cuaderno", ua: "зошит" },
+          { es: "el ordenador", ua: "комп'ютер" },
+          { es: "el mapa", ua: "карта" },
+          { es: "la ventana", ua: "вікно" },
+          { es: "la puerta", ua: "двері" },
+          { es: "el profesor / la profesora", ua: "вчитель / вчителька" },
+          { es: "el alumno / la alumna", ua: "учень / учениця" }
+        ],
+        reading: {
+          title: "En la escuela (В. Редько, 7 кл., Unidad 1, Lección 3)",
+          text: "Andriy estudia en el décimo grado y aprende muchas asignaturas: el español, el inglés, el ucraniano, las ciencias naturales, la historia, la geografía, las matemáticas. El español es su asignatura preferida. Viene a la escuela y entra en la clase."
+        },
+        grammarTips: [
+          { code: "hay / no hay", desc: "Безособова форма: є / немає (не змінюється за числами: hay una pizarra, hay diez mesas)." },
+          { code: "es / son", desc: "Опис ознаки чи кольору: La pizarra es verde. Las mesas son marrones." },
+          { code: "tiene / tenemos", desc: "Належність: En clase tenemos libros digitales." },
+          { code: "el / la / los / las", desc: "Означені артиклі: el libro, la pizarra, los cuadernos, las mesas." }
+        ]
+      },
+
+      /* Вкладка 2 · Рівень А0: 5 завдань із таймером 15 секунд */
+      trainerA0: {
+        title: "Тренажер А0 · Без списування",
+        subtitle: "5 завдань із Libro de Ejercicios · 15 секунд на кожне. Обирай hay / no hay або складай фрази з блоків.",
+        tasks: [
+          {
+            id: "a0_1",
+            type: "choice",
+            badge: "Ejercicio A · hay / no hay",
+            instruction: "Обери правильну форму для звичайного шкільного кабінету:",
+            before: "En mi clase",
+            after: "una pizarra y diez mesas.",
+            options: ["hay", "no hay"],
+            answer: "hay",
+            explanation: "У звичайному класі є дошка й десять парт → hay."
+          },
+          {
+            id: "a0_2",
+            type: "choice",
+            badge: "Ejercicio A · hay / no hay",
+            instruction: "Обери правильну форму за змістом:",
+            before: "En nuestra clase",
+            after: "un elefante.",
+            options: ["hay", "no hay"],
+            answer: "no hay",
+            explanation: "У класі немає слона → no hay."
+          },
+          {
+            id: "a0_3",
+            type: "blocks",
+            badge: "Складання фрази · Група А",
+            instruction: "Склади фразу кліками по блоках (зайвий блок не використовуй):",
+            translation: "«У моєму рюкзаку є словник і зошит.»",
+            answer: ["En mi mochila", "hay", "un diccionario", "y un cuaderno"],
+            distractors: ["no hay"],
+            explanation: "En mi mochila hay un diccionario y un cuaderno."
+          },
+          {
+            id: "a0_4",
+            type: "choice",
+            badge: "Ejercicio A · hay / no hay",
+            instruction: "Доповни речення про стіл учителя:",
+            before: "Sobre la mesa del profesor",
+            after: "un ordenador.",
+            options: ["hay", "no hay"],
+            answer: "hay",
+            explanation: "На столі вчителя є комп'ютер → hay."
+          },
+          {
+            id: "a0_5",
+            type: "blocks",
+            badge: "Складання фрази · Група А",
+            instruction: "Склади заперечне речення за зразком (Según el modelo):",
+            translation: "«У моєму рюкзаку немає планшета.»",
+            answer: ["En mi mochila", "no hay", "una tableta"],
+            distractors: ["hay", "una pizarra"],
+            explanation: "En mi mochila no hay una tableta."
+          }
+        ]
+      },
+
+      /* Додатковий інтерактив із Libro de Ejercicios (Ejercicio B: артиклі) */
+      libroBonus: {
+        title: "Libro de Ejercicios · Ejercicio B (Артиклі)",
+        subtitle: "Додай правильний означений артикль (el / la / los / las)",
+        items: [
+          { word: "pizarra", answer: "la" },
+          { word: "libro", answer: "el" },
+          { word: "mesas", answer: "las" },
+          { word: "cuadernos", answer: "los" },
+          { word: "tableta", answer: "la" },
+          { word: "diccionario", answer: "el" }
+        ]
+      },
+
+      /* Вкладка 2 · Рівень А1: Інтерактивний конструктор опису класу (5 речень) */
+      trainerA1: {
+        title: "Конструктор А1 · Опис класу",
+        subtitle: "Склади 5 речень про свій клас і порівняй його з фото підручника (hay, es, tenemos + кольори: blanco, verde, azul, marrón).",
+        sentences: [
+          {
+            id: 1,
+            label: "Речення 1 · Що є в класі (hay + колір)",
+            prompt: "Напиши, що є у твоєму класі, додавши колір предмета.",
+            placeholder: "Напр.: En mi clase hay una pizarra verde.",
+            chips: ["En mi clase", "hay", "una pizarra", "diez mesas", "y", "pero", "verde", "verdes", "blanca", "blancas", "marrón", "marrones", "azul", "azules"],
+            minWords: 4,
+            rules: [
+              { label: "hay", pattern: "\\bhay\\b" },
+              { label: "предмет класу", pattern: "\\b(pizarra|mesas?|libros?|tabletas?|diccionarios?|mochilas?|cuadernos?|boligrafos?|ordenador(es)?|mapas?|ventanas?|puertas?|sillas?|alumnos?|profesor(a)?)\\b" },
+              { label: "колір", pattern: "\\b(blanc[oa]s?|verdes?|azul(es)?|marron(es)?|negr[oa]s?|gris(es)?|roj[oa]s?|amarill[oa]s?)\\b" }
+            ]
+          },
+          {
+            id: 2,
+            label: "Речення 2 · Який твій клас (es + колір/ознака)",
+            prompt: "Опиши сам кабінет або дошку за допомогою дієслова es.",
+            placeholder: "Напр.: Mi clase es grande, blanca y similar.",
+            chips: ["Mi clase", "La pizarra", "es", "grande", "moderna", "similar", "y", "pero", "blanca", "azul", "verde"],
+            minWords: 4,
+            rules: [
+              { label: "es", pattern: "\\bes\\b" },
+              { label: "колір або ознака", pattern: "\\b(blanc[oa]s?|verdes?|azul(es)?|marron(es)?|grande|pequen[oa]|modern[oa]|luminos[oa]|bonit[oa]|similar|comod[oa]|nuev[oa]|clar[oa])\\b" }
+            ]
+          },
+          {
+            id: 3,
+            label: "Речення 3 · Що ми маємо (tenemos)",
+            prompt: "Напиши, які предмети ви маєте в класі (дієслово tenemos).",
+            placeholder: "Напр.: En nuestra clase tenemos libros digitales y un diccionario.",
+            chips: ["En nuestra clase", "tenemos", "un ordenador", "libros digitales", "tabletas", "un diccionario", "un mapa", "y", "también", "pero"],
+            minWords: 4,
+            rules: [
+              { label: "tenemos", pattern: "\\btenemos\\b" },
+              { label: "шкільний предмет", pattern: "\\b(pizarra|mesas?|libros?|tabletas?|diccionarios?|mochilas?|cuadernos?|boligrafos?|ordenador(es)?|mapas?|ventanas?|puertas?|sillas?|proyector)\\b" }
+            ]
+          },
+          {
+            id: 4,
+            label: "Речення 4 · Порівняння або заперечення (no hay / hay)",
+            prompt: "Порівняй із класом на фото або вкажи, чого немає (no hay).",
+            placeholder: "Напр.: En mi clase no hay un mapa, pero hay un ordenador.",
+            chips: ["En mi clase", "no hay", "hay", "en la foto", "y", "pero", "o", "un mapa", "una tableta", "un libro digital"],
+            minWords: 4,
+            rules: [
+              { label: "no hay / hay", pattern: "\\b(no\\s+hay|hay)\\b" },
+              { label: "предмет класу", pattern: "\\b(pizarra|mesas?|libros?|tabletas?|diccionarios?|mochilas?|cuadernos?|boligrafos?|ordenador(es)?|mapas?|ventanas?|puertas?|sillas?|alumnos?|elefante)\\b" }
+            ]
+          },
+          {
+            id: 5,
+            label: "Речення 5 · Колір меблів або речей",
+            prompt: "Додай фінальне речення з кольором (blanco, verde, azul, marrón) та дієсловом hay / es / son / tenemos.",
+            placeholder: "Напр.: Las mesas son marrones y mi mochila es azul.",
+            chips: ["Las mesas", "La puerta", "Mi mochila", "son", "es", "hay", "tenemos", "y", "pero", "marrón", "marrones", "azul", "azules", "blanca", "blancas", "verde", "verdes"],
+            minWords: 4,
+            rules: [
+              { label: "дієслово (hay/es/son/tenemos)", pattern: "\\b(hay|es|son|tenemos|tiene|tienen)\\b" },
+              { label: "колір", pattern: "\\b(blanc[oa]s?|verdes?|azul(es)?|marron(es)?|negr[oa]s?|gris(es)?|roj[oa]s?|amarill[oa]s?)\\b" }
+            ]
+          }
+        ]
+      },
+
+      /* Вкладка 3 · 5-хвилинний бліц-зріз (точно з baza_zavdan_10_klas_uroky_11_25.md) */
+      blitz: {
+        title: "Бліц-зріз (до 3 спроб)",
+        subtitle: "10 питань у випадковому порядку. Час: 01:30 → 01:15 → 01:00 · пауза між спробами — 1 хв 30 с.",
+        gradeScale: { 0: 4, 1: 4, 2: 5, 3: 6, 4: 7, 5: 8, 6: 8, 7: 9, 8: 10, 9: 10, 10: 11 },
+        questions: [
+          {
+            id: "b1",
+            prompt: "Що означає слово «la pizarra»?",
+            options: ["класна дошка", "парта / стіл", "рюкзак", "вікно"],
+            answer: "класна дошка"
+          },
+          {
+            id: "b2",
+            prompt: "Що означає слово «el diccionario»?",
+            options: ["словник", "підручник", "зошит", "планшет"],
+            answer: "словник"
+          },
+          {
+            id: "b3",
+            prompt: "Вставте дієслово: En la clase ___ (є) muchos alumnos.",
+            options: ["hay", "no hay", "es", "tiene"],
+            answer: "hay"
+          },
+          {
+            id: "b4",
+            prompt: "Перекладіть команду вчителя: «Practicad en parejas»",
+            options: [
+              "Поспілкуйтеся / попрацюйте у парах",
+              "Прочитайте текст",
+              "Напишіть у зошитах",
+              "Доповніть речення"
+            ],
+            answer: "Поспілкуйтеся / попрацюйте у парах"
+          },
+          {
+            id: "b5",
+            prompt: "«el cuaderno» — це зошит чи стіл?",
+            options: ["зошит", "стіл"],
+            answer: "зошит"
+          },
+          {
+            id: "b6",
+            prompt: "Що означає слово «la mochila»?",
+            options: ["рюкзак", "дошка", "книга", "ручка"],
+            answer: "рюкзак"
+          },
+          {
+            id: "b7",
+            prompt: "Вставте дієслово: En nuestra clase ___ (немає) un elefante.",
+            options: ["no hay", "hay", "son", "tenemos"],
+            answer: "no hay"
+          },
+          {
+            id: "b8",
+            prompt: "Перекладіть команду вчителя: «Escribid en los cuadernos»",
+            options: [
+              "Напишіть у зошитах",
+              "Прочитайте текст",
+              "Поспілкуйтеся у парах",
+              "З'єднайте слова"
+            ],
+            answer: "Напишіть у зошитах"
+          },
+          {
+            id: "b9",
+            prompt: "Оберіть правильний артикль: ___ mesas (парти / столи)",
+            options: ["las", "los", "la", "el"],
+            answer: "las"
+          },
+          {
+            id: "b10",
+            prompt: "Що означає «el libro digital»?",
+            options: ["електронний підручник", "планшет", "словник", "комп'ютер"],
+            answer: "електронний підручник"
+          }
+        ]
+      }
+    };
+
+    /* ==========================================================================
+       APP STATE & STORAGE HELPERS
+       ========================================================================== */
+    const STORAGE_PREFIX = `esp10_u${LESSON_DATA.meta.lessonNumber}_`;
+    const memoryStorage = Object.create(null);
+
+    function safeGet(key, fallback) {
+      const fullKey = STORAGE_PREFIX + key;
+      try {
+        const val = localStorage.getItem(fullKey);
+        return val !== null ? JSON.parse(val) : fallback;
+      } catch (_) {
+        try {
+          return Object.prototype.hasOwnProperty.call(memoryStorage, fullKey)
+            ? JSON.parse(memoryStorage[fullKey])
+            : fallback;
+        } catch (__) {
+          return fallback;
+        }
+      }
+    }
+
+    function safeSet(key, val) {
+      const fullKey = STORAGE_PREFIX + key;
+      const serialized = JSON.stringify(val);
+      memoryStorage[fullKey] = serialized;
+      try {
+        localStorage.setItem(fullKey, serialized);
+      } catch (_) {}
+    }
+
+    const DEVICE_TAG_KEY = "esp10_device_tag_v1";
+    const TEACHER_PIN_SALT = "esp10-teacher-salt-v1::7c4e9a1b";
+    const TEACHER_PIN_ROUNDS = 2000;
+    const TEACHER_PIN_HASH = "415a6026336276a2b85f035d90ca88520b05cf8b3a0e6e73c70e286c288d1e60";
+
+    function getOrCreateDeviceTag() {
+      try {
+        const saved = localStorage.getItem(DEVICE_TAG_KEY);
+        if (saved && /^[A-Z0-9]{4}$/.test(saved)) return saved;
+      } catch (_) {
+        if (Object.prototype.hasOwnProperty.call(memoryStorage, DEVICE_TAG_KEY)) {
+          const memVal = memoryStorage[DEVICE_TAG_KEY];
+          if (memVal && /^[A-Z0-9]{4}$/.test(memVal)) return memVal;
+        }
+      }
+      let rnd = 0;
+      try {
+        if (window.crypto && typeof window.crypto.getRandomValues === "function" && typeof Uint32Array === "function") {
+          const arr = new Uint32Array(1);
+          window.crypto.getRandomValues(arr);
+          rnd = arr[0];
+        } else {
+          rnd = Math.floor(Math.random() * 1679616) ^ (Date.now() & 0xffffff);
+        }
+      } catch (_) {
+        rnd = Math.floor(Math.random() * 1679616) ^ (Date.now() & 0xffffff);
+      }
+      const num = (rnd >>> 0) % 1679616;
+      const tag = padCode4(num.toString(36).toUpperCase().slice(0, 4));
+      memoryStorage[DEVICE_TAG_KEY] = tag;
+      try {
+        localStorage.setItem(DEVICE_TAG_KEY, tag);
+      } catch (_) {}
+      return tag;
+    }
+
+    const state = {
+      theme: safeGet("theme", "dark"),
+      level: safeGet("level", "A0"), // "A0" | "A1"
+      tab: "vocab",                  // "vocab" | "trainer" | "blitz"
+      vocabView: "grid",             // "grid" | "single"
+      vocabSingleIdx: 0,
+      flippedCards: new Set(),
+      learnedCards: new Set(safeGet("learned", [])),
+      deviceTag: getOrCreateDeviceTag(),
+      teacherMode: false,            // Always resets to false on page reload
+      teacherAuth: {
+        failCount: 0,
+        lockUntil: 0,
+        lockTimerId: null,
+        prevFocus: null
+      },
+      watermark: {
+        gridEl: null,
+        items: [],
+        timerId: null
+      },
+      // A0 Trainer runtime
+      a0: {
+        stage: "intro",              // "intro" | "active" | "done"
+        tasks: [],
+        idx: 0,
+        score: 0,
+        timeLeftMs: LESSON_DATA.meta.a0TaskTimerSec * 1000,
+        timerId: null,
+        deadline: 0,
+        locked: false,
+        feedback: null,
+        currentOptions: [],
+        selectedBlocks: [],
+        availableBlocks: [],
+        totalSpentMs: 0
+      },
+      // Libro bonus articles runtime
+      libroAnswers: {},
+      // A1 Constructor runtime
+      a1: {
+        values: safeGet("a1_values", {}),
+        checkedOnce: false,
+        completedCode: null
+      },
+      // Blitz runtime
+      blitz: {
+        stage: "intro",              // "intro" | "active" | "result"
+        studentName: safeGet("student_name", ""),
+        nameError: "",
+        attempt: safeGet("blitz_attempt", 0),
+        resetCycle: safeGet("blitz_reset_cycle", 1),
+        history: safeGet("blitz_history", []),
+        cooldownUntil: safeGet("blitz_cooldown_until", 0),
+        cooldownTimerId: null,
+        resetReq: safeGet("blitz_reset_req", null),
+        resetFailCount: safeGet("blitz_reset_fails", 0),
+        resetLockUntil: safeGet("blitz_reset_lock_until", 0),
+        allowedSec: LESSON_DATA.meta.blitzDurationSec,
+        questions: [],
+        idx: 0,
+        answers: [],
+        selectedOpt: null,
+        startedAt: 0,
+        finishedAt: 0,
+        timeLeftSec: LESSON_DATA.meta.blitzDurationSec,
+        timerId: null,
+        liveClockId: null,
+        resultCode: ""
+      }
+    };
+
+    /* ==========================================================================
+       UTILITIES: ACCENT NORMALIZATION, SHUFFLE, SPEECH, TOAST, SVG ICONS
+       ========================================================================== */
+    function qsa(root, selector) {
+      return Array.prototype.slice.call((root || document).querySelectorAll(selector));
+    }
+
+    function setClass(el, cls, active) {
+      if (!el) return;
+      if (active) el.classList.add(cls);
+      else el.classList.remove(cls);
+    }
+
+    function pad2(n) {
+      return n < 10 ? `0${n}` : String(n);
+    }
+
+    function padCode4(str) {
+      let out = String(str || "");
+      while (out.length < 4) out = `0${out}`;
+      return out;
+    }
+
+    function safeScrollTop() {
+      try {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch (_) {
+        try { window.scrollTo(0, 0); } catch (__) {}
+      }
+    }
+
+    function safeScrollIntoView(el) {
+      if (!el || typeof el.scrollIntoView !== "function") return;
+      try {
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+      } catch (_) {
+        try { el.scrollIntoView(true); } catch (__) {}
+      }
+    }
+
+    function normalizeText(str) {
+      const s = String(str || "").toLowerCase().trim();
+      if (typeof s.normalize === "function") {
+        return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      }
+      return s
+        .replace(/[áàäâ]/g, "a")
+        .replace(/[éèëê]/g, "e")
+        .replace(/[íìïî]/g, "i")
+        .replace(/[óòöô]/g, "o")
+        .replace(/[úùüû]/g, "u")
+        .replace(/ñ/g, "n");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function shuffle(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+    }
+
+    const SPEAKER_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>`;
+    const CHECK_SVG = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+    const CHEVRON_SVG = `<svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>`;
+    const LOCK_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>`;
+
+    /* Web Speech API (es-ES, works offline with native OS voices) */
+    let cachedVoices = [];
+    function loadVoices() {
+      try {
+        if ("speechSynthesis" in window && typeof window.speechSynthesis.getVoices === "function") {
+          cachedVoices = window.speechSynthesis.getVoices() || [];
+        }
+      } catch (_) {}
+    }
+    try {
+      if ("speechSynthesis" in window) {
+        loadVoices();
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+      }
+    } catch (_) {}
+
+    function speakSpanish(text, btnEl) {
+      if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") {
+        showToast("Озвучення не підтримується цим браузером");
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const voices = (typeof window.speechSynthesis.getVoices === "function" ? window.speechSynthesis.getVoices() : null) || cachedVoices;
+        const targetLang = LESSON_DATA.meta.speechLang || "es-ES";
+        const voice =
+          voices.find(v => v.lang && v.lang.toLowerCase() === targetLang.toLowerCase()) ||
+          voices.find(v => v.lang && v.lang.toLowerCase().indexOf("es") === 0);
+
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = targetLang;
+        utter.rate = 0.92;
+        if (voice) utter.voice = voice;
+
+        qsa(document, ".audio-btn.speaking").forEach(b => b.classList.remove("speaking"));
+        if (btnEl) {
+          btnEl.classList.add("speaking");
+          utter.onend = () => btnEl.classList.remove("speaking");
+          utter.onerror = () => btnEl.classList.remove("speaking");
+        }
+        window.speechSynthesis.speak(utter);
+      } catch (_) {
+        showToast("Не вдалося відтворити звук");
+      }
+    }
+
+    function formatClock(dateObj) {
+      return `${pad2(dateObj.getHours())}:${pad2(dateObj.getMinutes())}:${pad2(dateObj.getSeconds())}`;
+    }
+
+    function formatDuration(sec) {
+      const s = Math.max(0, Math.round(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${pad2(m)}:${pad2(r)}`;
+    }
+
+    function generateVerificationCode(tag, score, total, dateObj) {
+      const hhmmss = formatClock(dateObj).replace(/:/g, "");
+      const seed = `${LESSON_DATA.meta.lessonNumber}-${tag}-${score}/${total}-${hhmmss}-${state.blitz.attempt}`;
+      let hash = 2166136261;
+      for (let i = 0; i < seed.length; i++) {
+        hash ^= seed.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+      const hex = padCode4((hash >>> 0).toString(36).toUpperCase().slice(0, 4));
+      return `U${LESSON_DATA.meta.lessonNumber}-${tag}-${score}x${total} · ${formatClock(dateObj)} · #${hex}`;
+    }
+
+    /* ==========================================================================
+       DYNAMIC WATERMARK & TEACHER PIN VERIFICATION (PURE-JS SALTED SHA-256)
+       ========================================================================== */
+    function utf8Bytes(str) {
+      const out = [];
+      const s = String(str);
+      for (let i = 0; i < s.length; i++) {
+        const c = s.charCodeAt(i);
+        if (c < 0x80) {
+          out.push(c);
+        } else if (c < 0x800) {
+          out.push(0xc0 | (c >> 6), 0x80 | (c & 0x3f));
+        } else if ((c & 0xfc00) === 0xd800 && i + 1 < s.length && (s.charCodeAt(i + 1) & 0xfc00) === 0xdc00) {
+          const cp = 0x10000 + (((c & 0x3ff) << 10) | (s.charCodeAt(++i) & 0x3ff));
+          out.push(0xf0 | (cp >> 18), 0x80 | ((cp >> 12) & 0x3f), 0x80 | ((cp >> 6) & 0x3f), 0x80 | (cp & 0x3f));
+        } else {
+          out.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 0x3f), 0x80 | (c & 0x3f));
+        }
+      }
+      return out;
+    }
+
+    const SHA256_K = [
+      0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+      0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+      0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+      0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+      0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+      0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+      0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+      0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+    ];
+
+    function rotr32(v, n) {
+      return (v >>> n) | (v << (32 - n));
+    }
+
+    function sha256Hex(str) {
+      const bytes = utf8Bytes(str);
+      const bitLen = bytes.length * 8;
+      bytes.push(0x80);
+      while ((bytes.length % 64) !== 56) bytes.push(0);
+      const hi = Math.floor(bitLen / 4294967296);
+      const lo = bitLen >>> 0;
+      bytes.push((hi >>> 24) & 255, (hi >>> 16) & 255, (hi >>> 8) & 255, hi & 255);
+      bytes.push((lo >>> 24) & 255, (lo >>> 16) & 255, (lo >>> 8) & 255, lo & 255);
+
+      const H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+      const W = new Array(64);
+      for (let off = 0; off < bytes.length; off += 64) {
+        for (let i = 0; i < 16; i++) {
+          const o = off + i * 4;
+          W[i] = ((bytes[o] << 24) | (bytes[o + 1] << 16) | (bytes[o + 2] << 8) | bytes[o + 3]) | 0;
+        }
+        for (let i = 16; i < 64; i++) {
+          const s0 = rotr32(W[i - 15], 7) ^ rotr32(W[i - 15], 18) ^ (W[i - 15] >>> 3);
+          const s1 = rotr32(W[i - 2], 17) ^ rotr32(W[i - 2], 19) ^ (W[i - 2] >>> 10);
+          W[i] = (W[i - 16] + s0 + W[i - 7] + s1) | 0;
+        }
+        let a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+        for (let i = 0; i < 64; i++) {
+          const S1 = rotr32(e, 6) ^ rotr32(e, 11) ^ rotr32(e, 25);
+          const ch = (e & f) ^ ((~e) & g);
+          const t1 = (h + S1 + ch + SHA256_K[i] + W[i]) | 0;
+          const S0 = rotr32(a, 2) ^ rotr32(a, 13) ^ rotr32(a, 22);
+          const maj = (a & b) ^ (a & c) ^ (b & c);
+          const t2 = (S0 + maj) | 0;
+          h = g; g = f; f = e; e = (d + t1) | 0;
+          d = c; c = b; b = a; a = (t1 + t2) | 0;
+        }
+        H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0; H[2] = (H[2] + c) | 0; H[3] = (H[3] + d) | 0;
+        H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+      }
+      let hex = "";
+      for (let j = 0; j < 8; j++) {
+        for (let s = 28; s >= 0; s -= 4) {
+          hex += ((H[j] >>> s) & 15).toString(16);
+        }
+      }
+      return hex;
+    }
+
+    function safeEqual(a, b) {
+      if (typeof a !== "string" || typeof b !== "string" || a.length !== b.length) return false;
+      let diff = 0;
+      for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+      return diff === 0;
+    }
+
+    function verifyTeacherPin(pin) {
+      const clean = String(pin || "").trim();
+      if (!clean) return false;
+      let acc = `${TEACHER_PIN_SALT}|${clean}`;
+      for (let i = 0; i < TEACHER_PIN_ROUNDS; i++) {
+        acc = sha256Hex(`${acc}|${TEACHER_PIN_SALT}|${i}`);
+      }
+      return safeEqual(acc, TEACHER_PIN_HASH);
+    }
+
+    const BLITZ_RESET_ROUNDS = 1000;
+
+    function computeResetPinHash(pin, lessonNum, deviceTag, resetCycle) {
+      const clean = String(pin || "").replace(/\s+/g, "");
+      const salt = `esp10-blitz-reset-v1::${lessonNum}::${deviceTag}::${resetCycle}`;
+      let acc = `${salt}|${clean}`;
+      for (let i = 0; i < BLITZ_RESET_ROUNDS; i++) {
+        acc = sha256Hex(`${acc}|${salt}|${i}`);
+      }
+      return acc;
+    }
+
+    function verifyBlitzResetPin(pin) {
+      const clean = String(pin || "").replace(/\s+/g, "");
+      if (!/^\d{6}$/.test(clean)) return false;
+      const req = state.blitz.resetReq;
+      if (!req || !req.pinHash || req.cycle !== state.blitz.resetCycle) return false;
+      const actual = computeResetPinHash(clean, LESSON_DATA.meta.lessonNumber, state.deviceTag, state.blitz.resetCycle);
+      return safeEqual(actual, req.pinHash);
+    }
+
+    const WM_OFFSETS = [
+      [0, 0],
+      [14, -10],
+      [-12, 12],
+      [18, 8],
+      [-16, -8]
+    ];
+
+    function getWatermarkText() {
+      const rawName = state.blitz.studentName ? state.blitz.studentName.trim() : "";
+      const name = rawName || "Учень";
+      const attemptNum = state.blitz.attempt || 0;
+      const cycleSuffix = state.blitz.resetCycle > 1 ? ` · Цикл #${state.blitz.resetCycle}` : "";
+      return `Урок ${LESSON_DATA.meta.lessonNumber} · ${state.level} · ${name} · ${formatClock(new Date())} · Спроба #${attemptNum}${cycleSuffix} · ID:${state.deviceTag}`;
+    }
+
+    function updateWatermark() {
+      if (state.teacherMode) return;
+      const items = state.watermark.items;
+      if (!items || !items.length) return;
+      const label = getWatermarkText();
+      for (let i = 0; i < items.length; i++) {
+        items[i].textContent = label;
+      }
+      if (state.watermark.gridEl) {
+        const step = Math.floor(Date.now() / 5000) % WM_OFFSETS.length;
+        const off = WM_OFFSETS[step];
+        const tr = `translate(${off[0]}px, ${off[1]}px) rotate(-26deg)`;
+        state.watermark.gridEl.style.webkitTransform = tr;
+        state.watermark.gridEl.style.transform = tr;
+      }
+    }
+
+    function initWatermark() {
+      const host = document.getElementById("dynamicWatermark");
+      if (!host) return;
+      const grid = document.createElement("div");
+      grid.className = "wm-grid";
+      const items = [];
+      for (let i = 0; i < 24; i++) {
+        const span = document.createElement("span");
+        span.className = "wm-item";
+        grid.appendChild(span);
+        items.push(span);
+      }
+      host.innerHTML = "";
+      host.appendChild(grid);
+      state.watermark.gridEl = grid;
+      state.watermark.items = items;
+      updateWatermark();
+      if (state.watermark.timerId) clearInterval(state.watermark.timerId);
+      state.watermark.timerId = setInterval(updateWatermark, 1000);
+    }
+
+    function applyTeacherMode() {
+      setClass(document.body, "teacher-mode", state.teacherMode);
+      const btn = document.getElementById("teacherBtn");
+      const icon = document.getElementById("teacherIcon");
+      const badge = document.getElementById("teacherBadge");
+      setClass(btn, "unlocked", state.teacherMode);
+      setClass(badge, "hidden", !state.teacherMode);
+      if (btn) {
+        const label = state.teacherMode ? "Вимкнути режим учителя" : "Режим учителя";
+        btn.setAttribute("aria-label", label);
+        btn.setAttribute("title", label);
+      }
+      if (icon) {
+        icon.innerHTML = state.teacherMode
+          ? '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 9.9-1"></path>'
+          : '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path>';
+      }
+      if (!state.teacherMode) updateWatermark();
+      renderTrainer();
+      renderBlitz();
+    }
+
+    function stopPinLockTimer() {
+      if (state.teacherAuth.lockTimerId) {
+        clearInterval(state.teacherAuth.lockTimerId);
+        state.teacherAuth.lockTimerId = null;
+      }
+    }
+
+    function setPinError(msg) {
+      const errEl = document.getElementById("pinErrorMsg");
+      if (!errEl) return;
+      if (msg) {
+        errEl.textContent = msg;
+        errEl.classList.remove("hidden");
+      } else {
+        errEl.textContent = "";
+        errEl.classList.add("hidden");
+      }
+    }
+
+    function updatePinLockCountdown() {
+      const input = document.getElementById("pinInput");
+      const submitBtn = document.getElementById("pinSubmitBtn");
+      const leftMs = state.teacherAuth.lockUntil - Date.now();
+      if (leftMs > 0) {
+        const leftSec = Math.ceil(leftMs / 1000);
+        if (input) input.disabled = true;
+        if (submitBtn) submitBtn.disabled = true;
+        setPinError(`Забагато невдалих спроб. Повторіть через ${leftSec} с.`);
+      } else {
+        stopPinLockTimer();
+        state.teacherAuth.lockUntil = 0;
+        if (input) input.disabled = false;
+        if (submitBtn) submitBtn.disabled = false;
+        setPinError("");
+        const backdrop = document.getElementById("pinModalBackdrop");
+        if (backdrop && !backdrop.classList.contains("hidden") && input) {
+          input.focus();
+        }
+      }
+    }
+
+    function openPinModal() {
+      const backdrop = document.getElementById("pinModalBackdrop");
+      const input = document.getElementById("pinInput");
+      if (!backdrop) return;
+      state.teacherAuth.prevFocus = document.activeElement;
+      backdrop.classList.remove("hidden");
+      backdrop.setAttribute("aria-hidden", "false");
+      if (input) input.value = "";
+      if (Date.now() < state.teacherAuth.lockUntil) {
+        updatePinLockCountdown();
+        stopPinLockTimer();
+        state.teacherAuth.lockTimerId = setInterval(updatePinLockCountdown, 500);
+      } else {
+        const submitBtn = document.getElementById("pinSubmitBtn");
+        if (input) input.disabled = false;
+        if (submitBtn) submitBtn.disabled = false;
+        setPinError("");
+        setTimeout(() => { if (input) input.focus(); }, 30);
+      }
+    }
+
+    function closePinModal() {
+      const backdrop = document.getElementById("pinModalBackdrop");
+      const input = document.getElementById("pinInput");
+      stopPinLockTimer();
+      if (input) input.value = "";
+      setPinError("");
+      if (backdrop) {
+        backdrop.classList.add("hidden");
+        backdrop.setAttribute("aria-hidden", "true");
+      }
+      if (state.teacherAuth.prevFocus && typeof state.teacherAuth.prevFocus.focus === "function") {
+        try { state.teacherAuth.prevFocus.focus(); } catch (_) {}
+      }
+      state.teacherAuth.prevFocus = null;
+    }
+
+    function submitPinModal() {
+      const input = document.getElementById("pinInput");
+      if (Date.now() < state.teacherAuth.lockUntil) {
+        updatePinLockCountdown();
+        return;
+      }
+      const raw = input ? input.value : "";
+      if (!String(raw).trim()) {
+        setPinError("Введіть PIN-код учителя.");
+        if (input) input.focus();
+        return;
+      }
+      if (verifyTeacherPin(raw)) {
+        state.teacherAuth.failCount = 0;
+        state.teacherAuth.lockUntil = 0;
+        stopPinLockTimer();
+        state.teacherMode = true;
+        closePinModal();
+        applyTeacherMode();
+        showToast("Режим учителя активовано");
+        return;
+      }
+      state.teacherAuth.failCount += 1;
+      if (input) input.value = "";
+      if (state.teacherAuth.failCount >= 5) {
+        state.teacherAuth.failCount = 0;
+        state.teacherAuth.lockUntil = Date.now() + 30000;
+        updatePinLockCountdown();
+        stopPinLockTimer();
+        state.teacherAuth.lockTimerId = setInterval(updatePinLockCountdown, 500);
+      } else {
+        const rem = 5 - state.teacherAuth.failCount;
+        setPinError(`Невірний PIN-код. Залишилось спроб: ${rem}`);
+        if (input) input.focus();
+      }
+    }
+
+    /* ==========================================================================
+       THEME & LEVEL & NAVIGATION
+       ========================================================================== */
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", state.theme);
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute("content", state.theme === "dark" ? "#0B0E14" : "#F4F6FA");
+      const icon = document.getElementById("themeIcon");
+      if (state.theme === "dark") {
+        // Sun icon (switch to light)
+        icon.innerHTML = `<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>`;
+      } else {
+        // Moon icon (switch to dark)
+        icon.innerHTML = `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>`;
+      }
+    }
+
+    function syncLevelButtons() {
+      const isA0 = state.level === "A0";
+      const btnA0 = document.getElementById("lvlA0");
+      const btnA1 = document.getElementById("lvlA1");
+      setClass(btnA0, "active", isA0);
+      btnA0.setAttribute("aria-selected", String(isA0));
+      setClass(btnA1, "active", !isA0);
+      btnA1.setAttribute("aria-selected", String(!isA0));
+    }
+
+    function setLevel(lvl) {
+      if (state.level === lvl) return;
+      stopA0Timer();
+      state.level = lvl;
+      safeSet("level", lvl);
+      syncLevelButtons();
+      updateWatermark();
+      renderTrainer();
+      if (state.blitz.stage === "intro") renderBlitz();
+      showToast(lvl === "A0" ? "Рівень: Старт (А0)" : "Рівень: База (А1)");
+    }
+
+    function setTab(tabName) {
+      if (state.tab === tabName) return;
+      if (state.tab === "trainer") stopA0Timer();
+      state.tab = tabName;
+      qsa(document, ".tab-panel").forEach(p => p.classList.remove("active"));
+      document.getElementById(`tab-${tabName}`).classList.add("active");
+      qsa(document, ".nav-btn").forEach(btn => {
+        setClass(btn, "active", btn.dataset.tab === tabName);
+      });
+      if (tabName === "trainer") renderTrainer();
+      if (tabName === "blitz") renderBlitz();
+      safeScrollTop();
+    }
+
+    /* ==========================================================================
+       TAB 1: FLASHCARDS (SUPER 7) + REFERENCE
+       ========================================================================== */
+    function updateLearnedCounter() {
+      document.getElementById("learnedCounter").textContent =
+        `${state.learnedCards.size} / ${LESSON_DATA.super7.length}`;
+    }
+
+    function toggleLearned(cardId, e) {
+      e.stopPropagation();
+      if (state.learnedCards.has(cardId)) {
+        state.learnedCards.delete(cardId);
+      } else {
+        state.learnedCards.add(cardId);
+      }
+      safeSet("learned", Array.from(state.learnedCards));
+      updateLearnedCounter();
+      renderVocab();
+    }
+
+    function renderFlashcardHtml(item) {
+      const isFlipped = state.flippedCards.has(item.id);
+      const isLearned = state.learnedCards.has(item.id);
+      const speakPhrase = item.speak || item.es;
+      return `
+        <div class="flip-card ${isFlipped ? "flipped" : ""} ${isLearned ? "learned" : ""}"
+             data-card-id="${escapeHtml(item.id)}" role="button" tabindex="0"
+             aria-label="Картка ${escapeHtml(item.es)}">
+          <div class="flip-card-inner">
+            <div class="flip-face flip-front">
+              <div class="card-top-bar">
+                <span class="card-tag">${escapeHtml(item.tag)}</span>
+                <button class="audio-btn" type="button" data-speak="${escapeHtml(speakPhrase)}" aria-label="Озвучити ${escapeHtml(item.es)}">
+                  ${SPEAKER_SVG}
+                </button>
+              </div>
+              <div class="word-es">${escapeHtml(item.es)}</div>
+              <div class="card-hint-row">
+                <span>Натисни → переклад</span>
+                <button class="learned-dot" type="button" data-learn="${escapeHtml(item.id)}" aria-label="Позначити як вивчене">
+                  ${CHECK_SVG}
+                </button>
+              </div>
+            </div>
+            <div class="flip-face flip-back">
+              <div class="card-top-bar">
+                <span class="card-tag">Переклад</span>
+                <button class="audio-btn" type="button" data-speak="${escapeHtml(speakPhrase)}" aria-label="Озвучити ${escapeHtml(item.es)}">
+                  ${SPEAKER_SVG}
+                </button>
+              </div>
+              <div>
+                <div class="word-ua">${escapeHtml(item.ua)}</div>
+                <div class="word-example">${escapeHtml(item.example)}</div>
+              </div>
+              <div class="card-hint-row">
+                <span>${escapeHtml(item.es)}</span>
+                <button class="learned-dot" type="button" data-learn="${escapeHtml(item.id)}" aria-label="Позначити як вивчене">
+                  ${CHECK_SVG}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderVocab() {
+      updateLearnedCounter();
+      const container = document.getElementById("vocabContainer");
+      const cards = LESSON_DATA.super7;
+
+      if (state.vocabView === "grid") {
+        container.innerHTML = `<div class="flashcard-grid">${cards.map(renderFlashcardHtml).join("")}</div>`;
+      } else {
+        const idx = state.vocabSingleIdx;
+        const item = cards[idx];
+        const isLearned = state.learnedCards.has(item.id);
+        container.innerHTML = `
+          <div class="focus-card-wrap">
+            ${renderFlashcardHtml(item)}
+            <div class="focus-controls">
+              <button id="prevCardBtn" class="btn-secondary" type="button" aria-label="Попередня картка">←</button>
+              <button id="markSingleLearnedBtn" class="${isLearned ? "btn-secondary" : "btn-primary"}" type="button">
+                ${isLearned ? "Вивчено ✓" : "Позначити «Знаю»"}
+              </button>
+              <button id="nextCardBtn" class="btn-secondary" type="button" aria-label="Наступна картка">→</button>
+            </div>
+            <div class="dots-strip">
+              ${cards.map((c, i) => `
+                <button type="button" data-dot="${i}"
+                  class="${i === idx ? "active" : ""} ${state.learnedCards.has(c.id) ? "learned" : ""}"
+                  aria-label="Картка ${i + 1}"></button>
+              `).join("")}
+            </div>
+          </div>
+        `;
+        document.getElementById("prevCardBtn").onclick = () => {
+          state.vocabSingleIdx = (state.vocabSingleIdx - 1 + cards.length) % cards.length;
+          renderVocab();
+        };
+        document.getElementById("nextCardBtn").onclick = () => {
+          state.vocabSingleIdx = (state.vocabSingleIdx + 1) % cards.length;
+          renderVocab();
+        };
+        document.getElementById("markSingleLearnedBtn").onclick = e => toggleLearned(item.id, e);
+        qsa(container, "[data-dot]").forEach(btn => {
+          btn.onclick = () => {
+            state.vocabSingleIdx = Number(btn.dataset.dot);
+            renderVocab();
+          };
+        });
+      }
+
+      // Bind flip, audio, and learned handlers
+      qsa(container, ".flip-card").forEach(cardEl => {
+        const id = cardEl.dataset.cardId;
+        const doFlip = () => {
+          if (state.flippedCards.has(id)) state.flippedCards.delete(id);
+          else state.flippedCards.add(id);
+          cardEl.classList.toggle("flipped");
+        };
+        cardEl.addEventListener("click", doFlip);
+        cardEl.addEventListener("keydown", e => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            doFlip();
+          }
+        });
+      });
+
+      qsa(container, "[data-speak]").forEach(btn => {
+        btn.addEventListener("click", e => {
+          e.stopPropagation();
+          speakSpanish(btn.dataset.speak, btn);
+        });
+      });
+
+      qsa(container, "[data-learn]").forEach(btn => {
+        btn.addEventListener("click", e => toggleLearned(btn.dataset.learn, e));
+      });
+    }
+
+    function renderReference() {
+      const ref = LESSON_DATA.reference;
+      const el = document.getElementById("referenceContainer");
+      el.innerHTML = `
+        <details class="ref-box">
+          <summary>
+            <span>Команди вчителя та вирази класу</span>
+            ${CHEVRON_SVG}
+          </summary>
+          <div class="ref-body">
+            ${ref.classroomPhrases.map(p => `
+              <div class="phrase-row">
+                <div>
+                  <div class="phrase-es">${escapeHtml(p.es)}</div>
+                  <div class="phrase-ua">${escapeHtml(p.ua)}</div>
+                </div>
+                <button class="audio-btn" type="button" data-ref-speak="${escapeHtml(p.speak || p.es)}" aria-label="Озвучити">
+                  ${SPEAKER_SVG}
+                </button>
+              </div>
+            `).join("")}
+          </div>
+        </details>
+
+        <details class="ref-box">
+          <summary>
+            <span>Додаткова лексика та текст уроку</span>
+            ${CHEVRON_SVG}
+          </summary>
+          <div class="ref-body">
+            <div class="vocab-pills">
+              ${ref.extraVocab.map(v => `
+                <button class="vocab-pill-btn" type="button" data-ref-speak="${escapeHtml(v.speak || v.es)}">
+                  <strong>${escapeHtml(v.es)}</strong>
+                  <span class="ua">${escapeHtml(v.ua)}</span>
+                </button>
+              `).join("")}
+            </div>
+            <div class="reading-passage">
+              <div class="card-top-bar" style="margin-bottom:8px;">
+                <span class="card-tag">${escapeHtml(ref.reading.title)}</span>
+                <button class="audio-btn" type="button" data-ref-speak="${escapeHtml(ref.reading.text)}" aria-label="Озвучити текст">
+                  ${SPEAKER_SVG}
+                </button>
+              </div>
+              <div>${escapeHtml(ref.reading.text)}</div>
+            </div>
+          </div>
+        </details>
+
+        <details class="ref-box">
+          <summary>
+            <span>Граматична опора (Super 7)</span>
+            ${CHEVRON_SVG}
+          </summary>
+          <div class="ref-body">
+            ${ref.grammarTips.map(g => `
+              <div class="phrase-row">
+                <div>
+                  <div class="phrase-es" style="color:var(--accent);">${escapeHtml(g.code)}</div>
+                  <div class="phrase-ua">${escapeHtml(g.desc)}</div>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </details>
+      `;
+
+      qsa(el, "[data-ref-speak]").forEach(btn => {
+        btn.addEventListener("click", () => speakSpanish(btn.dataset.refSpeak, btn));
+      });
+    }
+
+    /* ==========================================================================
+       TAB 2: TRAINER (A0 TIMED 15s & A1 CONSTRUCTOR + LIBRO BONUS)
+       ========================================================================== */
+    function stopA0Timer() {
+      if (state.a0.timerId) {
+        clearInterval(state.a0.timerId);
+        state.a0.timerId = null;
+      }
+    }
+
+    function startA0Trainer() {
+      stopA0Timer();
+      state.a0.stage = "active";
+      state.a0.tasks = shuffle(LESSON_DATA.trainerA0.tasks);
+      state.a0.idx = 0;
+      state.a0.score = 0;
+      state.a0.totalSpentMs = 0;
+      loadA0Task();
+    }
+
+    function loadA0Task() {
+      stopA0Timer();
+      const task = state.a0.tasks[state.a0.idx];
+      const totalMs = LESSON_DATA.meta.a0TaskTimerSec * 1000;
+      state.a0.locked = false;
+      state.a0.feedback = null;
+      state.a0.timeLeftMs = totalMs;
+      state.a0.deadline = Date.now() + totalMs;
+      state.a0.selectedBlocks = [];
+      if (task.type === "blocks") {
+        state.a0.currentOptions = [];
+        const combined = task.answer.concat(task.distractors || []);
+        state.a0.availableBlocks = shuffle(combined.map((text, i) => ({ uid: `b_${i}`, text })));
+      } else {
+        state.a0.currentOptions = shuffle(task.options || []);
+        state.a0.availableBlocks = [];
+      }
+      renderTrainer();
+
+      state.a0.timerId = setInterval(() => {
+        const left = Math.max(0, state.a0.deadline - Date.now());
+        state.a0.timeLeftMs = left;
+        updateA0TimerDom(left, totalMs);
+        if (left <= 0) {
+          stopA0Timer();
+          handleA0Timeout();
+        }
+      }, 100);
+    }
+
+    function updateA0TimerDom(leftMs, totalMs) {
+      const pill = document.getElementById("a0TimerPill");
+      const bar = document.getElementById("a0ProgressFill");
+      if (!pill || !bar) return;
+      const secs = Math.ceil(leftMs / 1000);
+      pill.textContent = `${secs} с`;
+      const pct = Math.max(0, (leftMs / totalMs) * 100);
+      bar.style.width = `${pct}%`;
+
+      pill.classList.remove("warn", "crit");
+      bar.classList.remove("warn", "crit");
+      if (secs <= 3) {
+        pill.classList.add("crit");
+        bar.classList.add("crit");
+      } else if (secs <= 5) {
+        pill.classList.add("warn");
+        bar.classList.add("warn");
+      }
+    }
+
+    function handleA0Timeout() {
+      if (state.a0.locked) return;
+      state.a0.locked = true;
+      state.a0.totalSpentMs += LESSON_DATA.meta.a0TaskTimerSec * 1000;
+      state.a0.feedback = {
+        ok: false,
+        timedOut: true,
+        picked: null
+      };
+      renderTrainer();
+    }
+
+    function submitA0Choice(opt) {
+      if (state.a0.locked) return;
+      stopA0Timer();
+      const task = state.a0.tasks[state.a0.idx];
+      const spent = LESSON_DATA.meta.a0TaskTimerSec * 1000 - state.a0.timeLeftMs;
+      state.a0.totalSpentMs += spent;
+      state.a0.locked = true;
+      const isOk = opt === task.answer;
+      if (isOk) state.a0.score++;
+      state.a0.feedback = {
+        ok: isOk,
+        timedOut: false,
+        picked: opt
+      };
+      renderTrainer();
+    }
+
+    function submitA0Blocks() {
+      if (state.a0.locked || state.a0.selectedBlocks.length === 0) return;
+      stopA0Timer();
+      const task = state.a0.tasks[state.a0.idx];
+      const spent = LESSON_DATA.meta.a0TaskTimerSec * 1000 - state.a0.timeLeftMs;
+      state.a0.totalSpentMs += spent;
+      state.a0.locked = true;
+      const built = state.a0.selectedBlocks.map(b => b.text).join(" ");
+      const target = task.answer.join(" ");
+      const isOk = normalizeText(built) === normalizeText(target);
+      if (isOk) state.a0.score++;
+      state.a0.feedback = {
+        ok: isOk,
+        timedOut: false,
+        picked: built
+      };
+      renderTrainer();
+    }
+
+    function getA0FeedbackView(task, fb) {
+      const rightText = task.type === "blocks" ? task.answer.join(" ") : task.answer;
+      const isTeacher = state.teacherMode;
+      let title = "";
+      let detail = "";
+      if (fb.timedOut) {
+        title = `Час вийшов (${LESSON_DATA.meta.a0TaskTimerSec} с)`;
+        if (isTeacher) {
+          detail = `Правильна відповідь: ${rightText}`;
+          if (task.explanation && task.explanation.indexOf(rightText) !== 0) {
+            detail += ` · ${task.explanation}`;
+          }
+        } else {
+          detail = "Час вичерпано. Правильні відповіді приховані в режимі учня.";
+        }
+      } else if (fb.ok) {
+        title = task.type === "blocks" ? "Фразу складено правильно! ✓" : "Точно! ✓";
+        detail = isTeacher
+          ? (task.explanation || "Відповідь зараховано.")
+          : "Відповідь зараховано!";
+      } else {
+        title = task.type === "blocks" ? "Порядок або блок інший" : "Не зовсім";
+        if (isTeacher) {
+          detail = `Правильна відповідь: ${rightText}`;
+          if (task.explanation && task.explanation.indexOf(rightText) !== 0) {
+            detail += ` · ${task.explanation}`;
+          }
+        } else {
+          detail = "Відповідь не зараховано. Повтори правило у вкладці «Слова» та спробуй у наступній спробі.";
+        }
+      }
+      return { title, detail };
+    }
+
+    function nextA0Task() {
+      if (state.a0.idx + 1 >= state.a0.tasks.length) {
+        stopA0Timer();
+        state.a0.stage = "done";
+        renderTrainer();
+      } else {
+        state.a0.idx++;
+        loadA0Task();
+      }
+    }
+
+    function renderA0Trainer(container) {
+      const cfg = LESSON_DATA.trainerA0;
+      const a0 = state.a0;
+
+      if (a0.stage === "intro") {
+        container.innerHTML = `
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">${escapeHtml(cfg.title)}</h2>
+              <p class="section-sub">${escapeHtml(cfg.subtitle)}</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+              <span class="badge accent">${cfg.tasks.length} завдань</span>
+              <span class="badge warning">${LESSON_DATA.meta.a0TaskTimerSec} сек / завдання</span>
+              <span class="badge">hay / no hay + блоки</span>
+            </div>
+            <p class="muted" style="margin:0 0 18px; font-size:14.5px;">
+              Таймер не дає часу на перекладач — працюй швидко й уважно. У завданнях із блоками натискай на слова в правильному порядку.
+            </p>
+            <button id="startA0Btn" class="btn-primary" type="button">Почати тренажер (А0)</button>
+          </div>
+
+          ${renderLibroBonusHtml()}
+        `;
+        document.getElementById("startA0Btn").onclick = startA0Trainer;
+        bindLibroBonus(container);
+        return;
+      }
+
+      if (a0.stage === "done") {
+        const avgSec = (a0.totalSpentMs / a0.tasks.length / 1000).toFixed(1);
+        const pct = Math.round((a0.score / a0.tasks.length) * 100);
+        container.innerHTML = `
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Тренажер А0 завершено</h2>
+              <p class="section-sub">Результат тренування без списування</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="grade-hero">
+              <div class="grade-metric">
+                <div class="num" style="color:var(--accent);">${a0.score} / ${a0.tasks.length}</div>
+                <div class="lbl">Правильно (${pct}%)</div>
+              </div>
+              <div class="grade-metric">
+                <div class="num">${avgSec}с</div>
+                <div class="lbl">Середній час</div>
+              </div>
+            </div>
+            <button id="retryA0Btn" class="btn-primary" type="button">Пройти ще раз (нове перемішування)</button>
+            <button id="goBlitzFromA0" class="btn-secondary mt-12" type="button">Перейти до бліц-зрізу →</button>
+          </div>
+          ${renderLibroBonusHtml()}
+        `;
+        document.getElementById("retryA0Btn").onclick = startA0Trainer;
+        document.getElementById("goBlitzFromA0").onclick = () => setTab("blitz");
+        bindLibroBonus(container);
+        return;
+      }
+
+      // Active A0 task
+      const task = a0.tasks[a0.idx];
+      const totalMs = LESSON_DATA.meta.a0TaskTimerSec * 1000;
+      const secs = Math.ceil(a0.timeLeftMs / 1000);
+      const pct = Math.max(0, (a0.timeLeftMs / totalMs) * 100);
+      const warnClass = secs <= 3 ? "crit" : (secs <= 5 ? "warn" : "");
+
+      let bodyHtml = "";
+      if (task.type === "choice") {
+        const filledBlank = a0.feedback && a0.feedback.picked ? a0.feedback.picked : "_____";
+        const opts = a0.currentOptions.length ? a0.currentOptions : task.options;
+        const afterHtml = task.after === "." ? "." : (task.after ? ` ${escapeHtml(task.after)}` : "");
+        bodyHtml = `
+          <div class="task-sentence no-copy">
+            ${escapeHtml(task.before)}
+            <span class="blank-slot">${escapeHtml(filledBlank)}</span>${afterHtml}
+          </div>
+          <div class="choice-grid">
+            ${opts.map(opt => {
+              let cls = "choice-btn";
+              if (a0.locked) {
+                if (state.teacherMode) {
+                  if (opt === task.answer) cls += " correct";
+                  else if (a0.feedback && a0.feedback.picked === opt) cls += " wrong";
+                } else if (a0.feedback && a0.feedback.picked === opt) {
+                  cls += a0.feedback.ok ? " correct" : " wrong";
+                }
+              }
+              return `<button class="${cls}" type="button" data-a0-choice="${escapeHtml(opt)}" ${a0.locked ? "disabled" : ""}>${escapeHtml(opt)}</button>`;
+            }).join("")}
+          </div>
+        `;
+      } else {
+        const usedIds = new Set(a0.selectedBlocks.map(b => b.uid));
+        bodyHtml = `
+          <div class="task-sentence no-copy" style="font-size:18px; margin-bottom:12px;">
+            ${escapeHtml(task.translation)}
+          </div>
+          <div class="answer-zone ${a0.selectedBlocks.length ? "filled" : ""}">
+            ${a0.selectedBlocks.length === 0
+              ? `<span class="answer-placeholder">Натискай на блоки нижче, щоб зібрати фразу...</span>`
+              : a0.selectedBlocks.map((b, i) => `
+                  <button class="word-chip placed" type="button" data-remove-idx="${i}" ${a0.locked ? "disabled" : ""}>
+                    ${escapeHtml(b.text)}
+                  </button>
+                `).join("")
+            }
+          </div>
+          <div class="word-bank">
+            ${a0.availableBlocks.map(b => `
+              <button class="word-chip ${usedIds.has(b.uid) ? "used" : ""}" type="button" data-add-uid="${b.uid}" ${a0.locked ? "disabled" : ""}>
+                ${escapeHtml(b.text)}
+              </button>
+            `).join("")}
+          </div>
+          ${!a0.locked ? `
+            <div class="row-actions">
+              <button id="clearBlocksBtn" class="btn-secondary" type="button" ${a0.selectedBlocks.length === 0 ? "disabled" : ""}>Очистити</button>
+              <button id="checkBlocksBtn" class="btn-primary" type="button" ${a0.selectedBlocks.length === 0 ? "disabled" : ""}>Перевірити</button>
+            </div>
+          ` : ""}
+        `;
+      }
+
+      const fbView = a0.feedback ? getA0FeedbackView(task, a0.feedback) : null;
+
+      container.innerHTML = `
+        <div class="card no-copy">
+          <div class="timer-header">
+            <span class="badge accent">Завдання ${a0.idx + 1} з ${a0.tasks.length}</span>
+            <span id="a0TimerPill" class="timer-pill ${warnClass}">${secs} с</span>
+          </div>
+          <div class="progress-track">
+            <div id="a0ProgressFill" class="progress-fill ${warnClass}" style="width:${pct}%;"></div>
+          </div>
+          <div style="font-size:12px; color:var(--text-subtle); font-weight:600; text-transform:uppercase; letter-spacing:0.04em;">
+            ${escapeHtml(task.badge)}
+          </div>
+          <p class="muted" style="margin:6px 0 4px; font-size:14px;">${escapeHtml(task.instruction)}</p>
+          ${bodyHtml}
+          ${fbView ? `
+            <div class="feedback-banner ${a0.feedback.ok ? "ok" : "bad"}">
+              <div>${escapeHtml(fbView.title)}</div>
+              <div class="sub">${escapeHtml(fbView.detail)}</div>
+            </div>
+            <button id="nextA0Btn" class="btn-primary mt-12" type="button">
+              ${a0.idx + 1 === a0.tasks.length ? "Показати результат" : "Наступне завдання →"}
+            </button>
+          ` : ""}
+        </div>
+      `;
+
+      qsa(container, "[data-a0-choice]").forEach(btn => {
+        btn.onclick = () => submitA0Choice(btn.dataset.a0Choice);
+      });
+      qsa(container, "[data-add-uid]").forEach(btn => {
+        btn.onclick = () => {
+          if (a0.locked) return;
+          const found = a0.availableBlocks.find(b => b.uid === btn.dataset.addUid);
+          if (found) {
+            a0.selectedBlocks.push(found);
+            renderTrainer();
+          }
+        };
+      });
+      qsa(container, "[data-remove-idx]").forEach(btn => {
+        btn.onclick = () => {
+          if (a0.locked) return;
+          a0.selectedBlocks.splice(Number(btn.dataset.removeIdx), 1);
+          renderTrainer();
+        };
+      });
+      const clearBtn = document.getElementById("clearBlocksBtn");
+      if (clearBtn) clearBtn.onclick = () => { a0.selectedBlocks = []; renderTrainer(); };
+      const checkBtn = document.getElementById("checkBlocksBtn");
+      if (checkBtn) checkBtn.onclick = submitA0Blocks;
+      const nextBtn = document.getElementById("nextA0Btn");
+      if (nextBtn) nextBtn.onclick = nextA0Task;
+    }
+
+    /* Libro de Ejercicios Bonus (Articles el/la/los/las) */
+    function renderLibroBonusHtml() {
+      const bonus = LESSON_DATA.libroBonus;
+      if (!bonus || !bonus.items || !bonus.items.length) return "";
+      const doneCount = bonus.items.filter(it => state.libroAnswers[it.word] === it.answer).length;
+      return `
+        <div class="ref-accordion">
+          <details class="ref-box">
+            <summary>
+              <span>${escapeHtml(bonus.title)}</span>
+              <span style="display:inline-flex; align-items:center; gap:8px; flex-shrink:0;">
+                <span class="badge ${doneCount === bonus.items.length ? "success" : ""}">${doneCount}/${bonus.items.length}</span>
+                ${CHEVRON_SVG}
+              </span>
+            </summary>
+            <div class="ref-body no-copy">
+              <p class="muted" style="font-size:13px; margin:10px 0 8px;">${escapeHtml(bonus.subtitle)}</p>
+              ${bonus.items.map(it => {
+                const picked = state.libroAnswers[it.word];
+                return `
+                  <div class="mini-article-row">
+                    <strong>___ ${escapeHtml(it.word)}</strong>
+                    <div class="mini-art-btns">
+                      ${["el", "la", "los", "las"].map(art => {
+                        let cls = "mini-art-btn";
+                        if (picked === art) cls += art === it.answer ? " correct" : " wrong";
+                        return `<button class="${cls}" type="button" data-art-word="${escapeHtml(it.word)}" data-art-val="${art}">${art}</button>`;
+                      }).join("")}
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </details>
+        </div>
+      `;
+    }
+
+    function bindLibroBonus(container) {
+      qsa(container, "[data-art-word]").forEach(btn => {
+        btn.onclick = () => {
+          const word = btn.dataset.artWord;
+          const val = btn.dataset.artVal;
+          state.libroAnswers[word] = val;
+          const item = LESSON_DATA.libroBonus.items.find(i => i.word === word);
+          if (item && val === item.answer) {
+            speakSpanish(`${val} ${word}`);
+          }
+          // Re-render only buttons in this row so <details> stays open
+          const row = btn.closest(".mini-article-row");
+          qsa(row, ".mini-art-btn").forEach(b => {
+            setClass(b, "correct", false);
+            setClass(b, "wrong", false);
+            if (b.dataset.artVal === val && item) {
+              b.classList.add(val === item.answer ? "correct" : "wrong");
+            }
+          });
+          const doneCount = LESSON_DATA.libroBonus.items.filter(it => state.libroAnswers[it.word] === it.answer).length;
+          const badge = btn.closest("details").querySelector("summary .badge");
+          if (badge) {
+            badge.textContent = `${doneCount}/${LESSON_DATA.libroBonus.items.length}`;
+            setClass(badge, "success", doneCount === LESSON_DATA.libroBonus.items.length);
+          }
+        };
+      });
+    }
+
+    /* A1 Constructor Evaluation */
+    const A1_ITEM_NOUNS = [
+      "pizarra", "mesa", "libro", "tableta", "diccionario", "mochila",
+      "cuaderno", "boligrafo", "ordenador", "mapa", "ventana", "puerta",
+      "silla", "alumno", "alumna", "profesor", "profesora", "proyector", "elefante"
+    ];
+
+    function extractClauseItems(clauseText) {
+      const found = [];
+      for (const base of A1_ITEM_NOUNS) {
+        const plural = /[aeiou]$/.test(base) ? `${base}s` : `${base}es`;
+        const re = new RegExp(`\\b(${base}|${plural})\\b`, "i");
+        if (re.test(clauseText)) found.push(base);
+      }
+      return found;
+    }
+
+    function checkA1CommonSense(norm) {
+      const errors = [];
+      if (!norm) return errors;
+
+      if (/\b([a-z]+)\s+\1\b/.test(norm)) {
+        errors.push("Повтор одного й того самого слова підряд.");
+      }
+
+      if (/\b(hay|es|son|tenemos|tiene|tienen)\s+(hay|es|son|tenemos|tiene|tienen)\b/.test(norm)) {
+        errors.push("Два дієслова поспіль без розділення.");
+      }
+
+      if (/\b(las mesas|las pizarras|las mochilas|las tabletas|las ventanas|las puertas|los libros|los cuadernos|los diccionarios)\s+es\b/.test(norm)) {
+        errors.push("Для множини використовуй «son», а не «es».");
+      }
+
+      if (/\b(la mesa|la pizarra|la mochila|la tableta|la ventana|la puerta|mi clase|el libro|el cuaderno|el diccionario)\s+son\b/.test(norm)) {
+        errors.push("Для однини використовуй «es», а не «son».");
+      }
+
+      if (/\b(una pizarra|la pizarra|una mesa|la mesa|una mochila|la mochila|una tableta|la tableta|una puerta|la puerta|mi clase)\s+(blancas|blancos|verdes|azules|marrones|negras|negros|rojas|rojos)\b/.test(norm)) {
+        errors.push("Узгодь колір в однині з іменником (напр., blanca, verde, azul, marrón).");
+      }
+
+      if (/\b(diez mesas|las mesas|dos mesas|libros digitales|los libros|las tabletas|las mochilas|las puertas)\s+(blanca|blanco|verde|azul|marron|negra|negro|roja|rojo)\b/.test(norm)) {
+        errors.push("Узгодь колір у множині з іменником (напр., blancas, verdes, azules, marrones).");
+      }
+
+      // Clause-level existence contradiction & duplicate item check
+      const rawClauses = norm.split(/[,;]|\b(?:pero|y|o|ni|aunque|sin embargo)\b/).map(c => c.trim()).filter(Boolean);
+      const negatedItems = new Set();
+      const affirmativeItems = new Set();
+      let currentPolarity = null;
+      let duplicateItem = false;
+
+      for (const cl of rawClauses) {
+        if (/\b(no\s+hay|no\s+tenemos|tampoco\s+hay|sin\s+)\b/.test(cl)) {
+          currentPolarity = "neg";
+        } else if (/\b(hay|tenemos|tiene|tienen)\b/.test(cl)) {
+          currentPolarity = "pos";
+        }
+        const items = extractClauseItems(cl);
+        for (const it of items) {
+          if (currentPolarity === "neg") {
+            if (negatedItems.has(it)) duplicateItem = true;
+            negatedItems.add(it);
+          } else if (currentPolarity === "pos") {
+            if (affirmativeItems.has(it)) duplicateItem = true;
+            affirmativeItems.add(it);
+          }
+        }
+      }
+
+      const hasExplicitContrast = /\b(en la foto|en el libro|en otra clase|en su clase|alli)\b/.test(norm);
+      const hasContradiction = Array.from(negatedItems).some(it => affirmativeItems.has(it));
+      if (hasContradiction && !hasExplicitContrast) {
+        errors.push("Суперечність: той самий предмет одночасно є і відсутній (додайте «en la foto» для порівняння або приберіть повтор).");
+      } else if (duplicateItem && !hasExplicitContrast) {
+        errors.push("Повтор одного й того самого предмета в реченні.");
+      }
+
+      return errors;
+    }
+
+    function evaluateA1Sentence(sentenceCfg, rawText) {
+      const norm = normalizeText(rawText);
+      const words = norm.split(/\s+/).filter(Boolean);
+      const minWordsMet = words.length >= (sentenceCfg.minWords || 4);
+      const ruleResults = sentenceCfg.rules.map(r => {
+        const re = new RegExp(r.pattern, "i");
+        return { label: r.label, met: re.test(norm) };
+      });
+      const logicErrors = checkA1CommonSense(norm);
+      const allMet = minWordsMet && ruleResults.every(r => r.met) && logicErrors.length === 0;
+      return { minWordsMet, ruleResults, logicErrors, allMet, wordCount: words.length };
+    }
+
+    function formatCompiledSentence(raw) {
+      const trimmed = (raw || "").trim();
+      if (!trimmed) return "";
+      return /[.!?]$/.test(trimmed) ? trimmed : `${trimmed}.`;
+    }
+
+    function renderA1Trainer(container) {
+      const cfg = LESSON_DATA.trainerA1;
+      const evals = cfg.sentences.map(s => evaluateA1Sentence(s, state.a1.values[s.id] || ""));
+      const validCount = evals.filter(e => e.allMet).length;
+      const allValid = validCount === cfg.sentences.length;
+
+      container.innerHTML = `
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">${escapeHtml(cfg.title)}</h2>
+            <p class="section-sub">${escapeHtml(cfg.subtitle)}</p>
+          </div>
+          <span id="a1ProgressBadge" class="badge ${allValid ? "success" : "accent"}">${validCount} / ${cfg.sentences.length}</span>
+        </div>
+
+        <div id="a1List" class="no-copy">
+          ${cfg.sentences.map((s, idx) => {
+            const val = state.a1.values[s.id] || "";
+            const ev = evals[idx];
+            const cardCls = ev.allMet ? "valid" : (state.a1.checkedOnce ? "invalid" : "");
+            return `
+              <div class="a1-sentence-card ${cardCls}" data-a1-card="${s.id}">
+                <div class="a1-head">
+                  <span class="a1-num">0${s.id} · ${escapeHtml(s.label.replace(/^Речення \d+ · /, ""))}</span>
+                  <span class="badge ${ev.allMet ? "success" : ""}" data-a1-status="${s.id}">
+                    ${ev.allMet ? "Готово ✓" : "У процесі"}
+                  </span>
+                </div>
+                <p class="a1-prompt">${escapeHtml(s.prompt)}</p>
+                <textarea class="a1-input" rows="2" data-a1-input="${s.id}"
+                  autocomplete="off" autocorrect="off" spellcheck="false"
+                  placeholder="${escapeHtml(s.placeholder)}">${escapeHtml(val)}</textarea>
+                <div class="helper-chips">
+                  ${s.chips.map(ch => `
+                    <button class="helper-chip" type="button" data-a1-chip="${s.id}" data-chip-text="${escapeHtml(ch)}">+ ${escapeHtml(ch)}</button>
+                  `).join("")}
+                </div>
+                <div class="rule-checks" data-a1-rules="${s.id}">
+                  ${renderA1RulesHtml(s, ev)}
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+
+        <div class="row-actions" style="margin-top:14px;">
+          <button id="clearA1Btn" class="btn-secondary" type="button">Очистити</button>
+          <button id="checkA1Btn" class="btn-primary" type="button">Перевірити (5/5)</button>
+        </div>
+
+        <div id="a1CompiledWrap">
+          ${allValid && state.a1.checkedOnce ? renderA1CompiledHtml() : ""}
+        </div>
+
+        ${renderLibroBonusHtml()}
+      `;
+
+      // Bind inputs (with anti-paste and anti-drop)
+      qsa(container, "[data-a1-input]").forEach(input => {
+        const sid = Number(input.dataset.a1Input);
+        input.addEventListener("paste", e => {
+          e.preventDefault();
+          showToast("Вставлення вимкнено — пиши самостійно або клікай по чіпсах");
+        });
+        input.addEventListener("drop", e => {
+          e.preventDefault();
+          showToast("Перетягування тексту вимкнено — пиши самостійно або клікай по чіпсах");
+        });
+        input.addEventListener("input", () => {
+          state.a1.values[sid] = input.value;
+          safeSet("a1_values", state.a1.values);
+          updateA1CardLive(sid);
+        });
+      });
+
+      // Bind helper chips
+      qsa(container, "[data-a1-chip]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const sid = Number(btn.dataset.a1Chip);
+          const chipText = btn.dataset.chipText;
+          const input = container.querySelector(`[data-a1-input="${sid}"]`);
+          const cur = input.value.replace(/\s+$/, "");
+          input.value = cur ? `${cur} ${chipText}` : chipText;
+          state.a1.values[sid] = input.value;
+          safeSet("a1_values", state.a1.values);
+          input.focus();
+          updateA1CardLive(sid);
+        });
+      });
+
+      document.getElementById("clearA1Btn").onclick = () => {
+        state.a1.values = {};
+        state.a1.checkedOnce = false;
+        state.a1.completedCode = null;
+        safeSet("a1_values", {});
+        renderTrainer();
+      };
+
+      document.getElementById("checkA1Btn").onclick = () => {
+        state.a1.checkedOnce = true;
+        const results = cfg.sentences.map(s => evaluateA1Sentence(s, state.a1.values[s.id] || ""));
+        const allOk = results.every(r => r.allMet);
+        if (allOk) {
+          state.a1.completedCode = generateVerificationCode("A1-DESC", 5, 5, new Date());
+          showToast("Усі 5 речень пройшли перевірку!");
+        } else {
+          const firstBadIdx = results.findIndex(r => !r.allMet);
+          const badRes = results[firstBadIdx];
+          const reason = badRes.logicErrors.length > 0
+            ? badRes.logicErrors[0]
+            : "бракує ключових слів або довжини речення";
+          showToast(`Перевір речення #${firstBadIdx + 1}: ${reason}`);
+          const card = container.querySelector(`[data-a1-card="${cfg.sentences[firstBadIdx].id}"]`);
+          if (card) safeScrollIntoView(card);
+        }
+        renderTrainer();
+      };
+
+      const speakCompiled = document.getElementById("speakA1Btn");
+      if (speakCompiled) {
+        speakCompiled.onclick = () => {
+          const fullText = LESSON_DATA.trainerA1.sentences
+            .map(s => formatCompiledSentence(state.a1.values[s.id]))
+            .filter(Boolean)
+            .join(" ");
+          speakSpanish(fullText, speakCompiled);
+        };
+      }
+
+      bindLibroBonus(container);
+    }
+
+    function renderA1RulesHtml(sentenceCfg, ev) {
+      return `
+        ${ev.ruleResults.map(r => `
+          <span class="rule-pill ${r.met ? "met" : ""}">${r.met ? "✓" : "○"} ${escapeHtml(r.label)}</span>
+        `).join("")}
+        <span class="rule-pill ${ev.minWordsMet ? "met" : ""}">${ev.minWordsMet ? "✓" : "○"} ${sentenceCfg.minWords}+ слова</span>
+        ${ev.logicErrors && ev.logicErrors.length ? `<div class="rule-error-msg">⚠ ${escapeHtml(ev.logicErrors[0])}</div>` : ""}
+      `;
+    }
+
+    function updateA1CardLive(sid) {
+      const s = LESSON_DATA.trainerA1.sentences.find(x => x.id === sid);
+      const ev = evaluateA1Sentence(s, state.a1.values[sid] || "");
+      const card = document.querySelector(`[data-a1-card="${sid}"]`);
+      const status = document.querySelector(`[data-a1-status="${sid}"]`);
+      const rulesEl = document.querySelector(`[data-a1-rules="${sid}"]`);
+      if (card) {
+        setClass(card, "valid", ev.allMet);
+        setClass(card, "invalid", !ev.allMet && state.a1.checkedOnce);
+      }
+      if (status) {
+        status.textContent = ev.allMet ? "Готово ✓" : "У процесі";
+        status.className = `badge ${ev.allMet ? "success" : ""}`;
+      }
+      if (rulesEl) rulesEl.innerHTML = renderA1RulesHtml(s, ev);
+
+      const allEvals = LESSON_DATA.trainerA1.sentences.map(item =>
+        evaluateA1Sentence(item, state.a1.values[item.id] || "")
+      );
+      const validCount = allEvals.filter(e => e.allMet).length;
+      const badge = document.getElementById("a1ProgressBadge");
+      if (badge) {
+        badge.textContent = `${validCount} / ${LESSON_DATA.trainerA1.sentences.length}`;
+        badge.className = `badge ${validCount === LESSON_DATA.trainerA1.sentences.length ? "success" : "accent"}`;
+      }
+    }
+
+    function renderA1CompiledHtml() {
+      const fullText = LESSON_DATA.trainerA1.sentences
+        .map(s => formatCompiledSentence(state.a1.values[s.id]))
+        .filter(Boolean)
+        .join(" ");
+      return `
+        <div class="compiled-text-box">
+          <div class="card-top-bar" style="margin-bottom:10px;">
+            <span class="badge success">Опис класу готовий · 5/5</span>
+            <button id="speakA1Btn" class="audio-btn" type="button" aria-label="Прослухати свій текст">
+              ${SPEAKER_SVG}
+            </button>
+          </div>
+          <p style="margin:0 0 12px; font-size:15.5px; line-height:1.55;">${escapeHtml(fullText)}</p>
+          ${state.a1.completedCode ? `
+            <div style="font-family:var(--font-mono); font-size:12px; color:var(--text-muted);">
+              Код перевірки: <strong style="color:var(--success);">${escapeHtml(state.a1.completedCode)}</strong>
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }
+
+    function renderTrainer() {
+      const container = document.getElementById("trainerContainer");
+      if (state.level === "A0") renderA0Trainer(container);
+      else renderA1Trainer(container);
+    }
+
+    /* ==========================================================================
+       TAB 3: BLITZ QUIZ (3 ATTEMPTS, 90->75->60s, 90s PAUSE, SERVER PIN RESET)
+       ========================================================================== */
+    function stopBlitzCooldownTicker() {
+      if (state.blitz.cooldownTimerId) {
+        clearInterval(state.blitz.cooldownTimerId);
+        state.blitz.cooldownTimerId = null;
+      }
+    }
+
+    function stopBlitzTimers() {
+      if (state.blitz.timerId) {
+        clearInterval(state.blitz.timerId);
+        state.blitz.timerId = null;
+      }
+      if (state.blitz.liveClockId) {
+        clearInterval(state.blitz.liveClockId);
+        state.blitz.liveClockId = null;
+      }
+      stopBlitzCooldownTicker();
+    }
+
+    function getBlitzMaxAttempts() {
+      return Number(LESSON_DATA.meta.blitzMaxAttempts) || 3;
+    }
+
+    function getBlitzDurations() {
+      const arr = LESSON_DATA.meta.blitzAttemptDurations;
+      if (Array.isArray(arr) && arr.length) return arr;
+      return [LESSON_DATA.meta.blitzDurationSec || 90, 75, 60];
+    }
+
+    function getBlitzAllowedSecForAttempt(attemptIdx) {
+      const durs = getBlitzDurations();
+      const idx = Math.max(0, Math.min(Number(attemptIdx) || 0, durs.length - 1));
+      return Number(durs[idx]) || 60;
+    }
+
+    function getBlitzCooldownLeftSec() {
+      const until = Number(state.blitz.cooldownUntil) || 0;
+      if (!until) return 0;
+      return Math.max(0, Math.ceil((until - Date.now()) / 1000));
+    }
+
+    function canSendResetEmail() {
+      const proto = window.location && window.location.protocol ? window.location.protocol : "";
+      return (proto === "https:" || proto === "http:") && typeof window.fetch === "function";
+    }
+
+    function getBlitzResetTransport() {
+      const host = (window.location && window.location.hostname) ? String(window.location.hostname).toLowerCase() : "";
+      const pagesSuffix = ".espanol-10.pages.dev";
+      const isWorkerHost =
+        host === "espanol-10.pages.dev" ||
+        (host.length > pagesSuffix.length && host.slice(-pagesSuffix.length) === pagesSuffix) ||
+        host === "localhost" ||
+        host === "127.0.0.1";
+      if (isWorkerHost && LESSON_DATA.meta.blitzResetEndpoint) {
+        return {
+          url: LESSON_DATA.meta.blitzResetEndpoint,
+          contentType: "application/json",
+          mode: "worker"
+        };
+      }
+      if (LESSON_DATA.meta.blitzGasEndpoint) {
+        return {
+          url: LESSON_DATA.meta.blitzGasEndpoint,
+          contentType: "text/plain;charset=utf-8",
+          mode: "gas"
+        };
+      }
+      return {
+        url: LESSON_DATA.meta.blitzResetEndpoint || "/api/blitz-reset",
+        contentType: "application/json",
+        mode: "worker"
+      };
+    }
+
+    function resetBlitzForNextCycle(toastMsg) {
+      stopBlitzTimers();
+      state.blitz.attempt = 0;
+      state.blitz.history = [];
+      state.blitz.cooldownUntil = 0;
+      state.blitz.answers = [];
+      state.blitz.selectedOpt = null;
+      state.blitz.resetReq = null;
+      state.blitz.resetFailCount = 0;
+      state.blitz.resetLockUntil = 0;
+      state.blitz.resetCycle = (Number(state.blitz.resetCycle) || 1) + 1;
+      state.blitz.stage = "intro";
+      state.blitz.nameError = "";
+      safeSet("blitz_attempt", 0);
+      safeSet("blitz_history", []);
+      safeSet("blitz_cooldown_until", 0);
+      safeSet("blitz_reset_req", null);
+      safeSet("blitz_reset_fails", 0);
+      safeSet("blitz_reset_lock_until", 0);
+      safeSet("blitz_reset_cycle", state.blitz.resetCycle);
+      updateWatermark();
+      renderBlitz();
+      showToast(toastMsg || "Бліц-опитування оновлено — доступні 3 нові спроби!");
+    }
+
+    function updateBlitzCooldownDom() {
+      const left = getBlitzCooldownLeftSec();
+      const timerBadge = document.getElementById("cooldownRemainBadge");
+      const cooldownBox = document.getElementById("blitzCooldownBox");
+      const startBtn = document.getElementById("startBlitzBtn");
+      const retryBtn = document.getElementById("retryBlitzBtn");
+
+      if (left > 0) {
+        const formatted = formatDuration(left);
+        if (timerBadge) timerBadge.textContent = formatted;
+        if (startBtn) {
+          startBtn.disabled = true;
+          startBtn.textContent = `Пауза для повторення (${formatted})`;
+        }
+        if (retryBtn) {
+          retryBtn.disabled = true;
+          retryBtn.textContent = `Повторити слова · пауза (${formatted})`;
+        }
+        return false;
+      }
+
+      stopBlitzCooldownTicker();
+      state.blitz.cooldownUntil = 0;
+      safeSet("blitz_cooldown_until", 0);
+      if (cooldownBox) cooldownBox.style.display = "none";
+      if (startBtn) {
+        startBtn.disabled = false;
+        startBtn.textContent = state.blitz.attempt > 0
+          ? `Почати спробу #${state.blitz.attempt + 1}`
+          : "Почати бліц-зріз";
+      }
+      if (retryBtn) {
+        retryBtn.disabled = false;
+        retryBtn.textContent = `Пройти ще раз (Спроба #${state.blitz.attempt + 1})`;
+      }
+      return true;
+    }
+
+    function startBlitzCooldownTicker() {
+      stopBlitzCooldownTicker();
+      if (getBlitzCooldownLeftSec() <= 0) return;
+      state.blitz.cooldownTimerId = setInterval(() => {
+        if (state.blitz.stage !== "intro" && state.blitz.stage !== "result") {
+          stopBlitzCooldownTicker();
+          return;
+        }
+        updateBlitzCooldownDom();
+      }, 500);
+    }
+
+    function requestBlitzResetCode(isManualRetry) {
+      const b = state.blitz;
+      const maxAtt = getBlitzMaxAttempts();
+      if (b.attempt < maxAtt) return;
+
+      if (b.resetReq && b.resetReq.cycle === b.resetCycle) {
+        if (b.resetReq.status === "sent") return;
+        if (!isManualRetry && b.resetReq.status === "sending") return;
+      }
+
+      if (!canSendResetEmail()) {
+        b.resetReq = {
+          cycle: b.resetCycle,
+          status: "offline",
+          pinHash: "",
+          requestId: "",
+          sentAt: "",
+          error: "Автоматичне надсилання PIN-коду на пошту працює лише в онлайн-версії сайту. В офлайн-режимі зверніться до вчителя (замок у шапці)."
+        };
+        safeSet("blitz_reset_req", b.resetReq);
+        if (state.tab === "blitz" && b.stage !== "active") renderBlitz();
+        return;
+      }
+
+      const history = Array.isArray(b.history) ? b.history.slice(-maxAtt) : [];
+      let bestGrade = 4;
+      for (let i = 0; i < history.length; i++) {
+        if (Number(history[i].finalGrade) > bestGrade) {
+          bestGrade = Number(history[i].finalGrade);
+        }
+      }
+      const lastGrade = history.length ? Number(history[history.length - 1].finalGrade) : 4;
+
+      b.resetReq = {
+        cycle: b.resetCycle,
+        status: "sending",
+        pinHash: "",
+        requestId: "",
+        sentAt: "",
+        error: ""
+      };
+      safeSet("blitz_reset_req", b.resetReq);
+      if (state.tab === "blitz" && b.stage !== "active") renderBlitz();
+
+      const transport = getBlitzResetTransport();
+      const payload = {
+        lessonNumber: Number(LESSON_DATA.meta.lessonNumber),
+        lessonTitle: String(LESSON_DATA.meta.title || ""),
+        studentName: String(b.studentName || "").trim(),
+        level: state.level,
+        deviceTag: state.deviceTag,
+        resetCycle: Number(b.resetCycle) || 1,
+        bestGrade,
+        lastGrade,
+        attempts: history
+      };
+
+      fetch(transport.url, {
+        method: "POST",
+        headers: { "Content-Type": transport.contentType },
+        body: JSON.stringify(payload),
+        redirect: "follow"
+      })
+        .then(resp =>
+          resp.text()
+            .catch(() => "")
+            .then(txt => {
+              let data = null;
+              try { data = txt ? JSON.parse(txt) : null; } catch (_) { data = null; }
+              return { ok: resp.ok, status: resp.status, data };
+            })
+        )
+        .then(res => {
+          if (res.ok && res.data && res.data.ok && res.data.pinHash) {
+            b.resetReq = {
+              cycle: b.resetCycle,
+              status: "sent",
+              pinHash: String(res.data.pinHash),
+              requestId: String(res.data.requestId || ""),
+              sentAt: formatClock(new Date()),
+              error: ""
+            };
+            safeSet("blitz_reset_req", b.resetReq);
+            showToast("Код оновлення надіслано на пошту вчителя");
+          } else {
+            let errMsg = `Помилка відправки (HTTP ${res.status || 0}). Спробуйте повторити.`;
+            if (res.data && res.data.message) {
+              errMsg = String(res.data.message);
+            } else if (res.data && res.data.error === "UNAUTHORIZED") {
+              errMsg = "Поштовий скрипт ще не оновлено для прямого доступу. Зверніться до вчителя (замок у шапці).";
+            } else if (res.data && res.data.error === "RATE_LIMITED") {
+              errMsg = "Код уже було надіслано нещодавно. Зачекайте 1–2 хвилини перед повторним запитом.";
+            }
+            b.resetReq = {
+              cycle: b.resetCycle,
+              status: "error",
+              pinHash: "",
+              requestId: "",
+              sentAt: "",
+              error: errMsg
+            };
+            safeSet("blitz_reset_req", b.resetReq);
+          }
+          if (state.tab === "blitz" && b.stage !== "active") renderBlitz();
+        })
+        .catch(() => {
+          b.resetReq = {
+            cycle: b.resetCycle,
+            status: "error",
+            pinHash: "",
+            requestId: "",
+            sentAt: "",
+            error: "Немає інтернету або сервер недоступний. Перевірте мережу та спробуйте ще раз."
+          };
+          safeSet("blitz_reset_req", b.resetReq);
+          if (state.tab === "blitz" && b.stage !== "active") renderBlitz();
+        });
+    }
+
+    function submitBlitzResetPin() {
+      const b = state.blitz;
+      const errEl = document.getElementById("blitzResetPinErr");
+      const input = document.getElementById("blitzResetPinInput");
+      const now = Date.now();
+      if (b.resetLockUntil && now < b.resetLockUntil) {
+        const leftSec = Math.ceil((b.resetLockUntil - now) / 1000);
+        if (errEl) {
+          errEl.textContent = `Забагато невдалих спроб. Спробуйте через ${leftSec} с.`;
+          errEl.classList.remove("hidden");
+        }
+        return;
+      }
+
+      const raw = input ? input.value : "";
+      const clean = String(raw || "").replace(/\s+/g, "");
+      if (!/^\d{6}$/.test(clean)) {
+        if (errEl) {
+          errEl.textContent = "Введіть 6-значний цифровий PIN-код, який надав учитель.";
+          errEl.classList.remove("hidden");
+        }
+        if (input) input.focus();
+        return;
+      }
+
+      if (!b.resetReq || !b.resetReq.pinHash) {
+        if (errEl) {
+          errEl.textContent = "Спочатку потрібно надіслати запит на код учителю.";
+          errEl.classList.remove("hidden");
+        }
+        return;
+      }
+
+      if (verifyBlitzResetPin(clean)) {
+        resetBlitzForNextCycle("Код прийнято! Бліц-опитування оновлено (3 нові спроби).");
+        return;
+      }
+
+      b.resetFailCount = (Number(b.resetFailCount) || 0) + 1;
+      safeSet("blitz_reset_fails", b.resetFailCount);
+      if (input) input.value = "";
+      if (b.resetFailCount >= 5) {
+        b.resetFailCount = 0;
+        b.resetLockUntil = Date.now() + 30000;
+        safeSet("blitz_reset_fails", 0);
+        safeSet("blitz_reset_lock_until", b.resetLockUntil);
+        if (errEl) {
+          errEl.textContent = "5 невірних спроб. Введення заблоковано на 30 с.";
+          errEl.classList.remove("hidden");
+        }
+      } else {
+        const rem = 5 - b.resetFailCount;
+        if (errEl) {
+          errEl.textContent = `Невірний PIN-код оновлення. Залишилось спроб: ${rem}`;
+          errEl.classList.remove("hidden");
+        }
+        if (input) input.focus();
+      }
+    }
+
+    function startBlitz() {
+      const b = state.blitz;
+      const maxAtt = getBlitzMaxAttempts();
+      if (b.attempt >= maxAtt) {
+        renderBlitz();
+        return;
+      }
+      if (getBlitzCooldownLeftSec() > 0) {
+        updateBlitzCooldownDom();
+        showToast("Зачекайте завершення паузи та повторіть слова.");
+        return;
+      }
+
+      const cleanName = String(b.studentName || "").trim();
+      if (cleanName.length < 3) {
+        b.nameError = "Введіть ім'я та прізвище (щонайменше 3 символи) перед початком.";
+        renderBlitz();
+        const nameEl = document.getElementById("studentNameInput");
+        if (nameEl) nameEl.focus();
+        showToast("Вкажіть ім'я та прізвище учня");
+        return;
+      }
+
+      b.nameError = "";
+      stopBlitzTimers();
+      const allowedSec = getBlitzAllowedSecForAttempt(b.attempt);
+      b.attempt += 1;
+      safeSet("blitz_attempt", b.attempt);
+      updateWatermark();
+      b.stage = "active";
+      b.questions = shuffle(LESSON_DATA.blitz.questions).map(q => Object.assign({}, q, {
+        shuffledOptions: shuffle(q.options)
+      }));
+      b.idx = 0;
+      b.answers = [];
+      b.selectedOpt = null;
+      b.startedAt = Date.now();
+      b.allowedSec = allowedSec;
+      b.timeLeftSec = allowedSec;
+      renderBlitz();
+
+      b.timerId = setInterval(() => {
+        const elapsed = Math.floor((Date.now() - b.startedAt) / 1000);
+        const left = Math.max(0, b.allowedSec - elapsed);
+        b.timeLeftSec = left;
+        const pill = document.getElementById("blitzTimerPill");
+        if (pill) {
+          pill.textContent = formatDuration(left);
+          setClass(pill, "warn", left <= 20 && left > 10);
+          setClass(pill, "crit", left <= 10);
+        }
+        if (left <= 0) {
+          finishBlitz();
+        }
+      }, 250);
+    }
+
+    function submitBlitzQuestion() {
+      if (!state.blitz.selectedOpt || state.blitz.stage !== "active") return;
+      const q = state.blitz.questions[state.blitz.idx];
+      state.blitz.answers.push({
+        prompt: q.prompt,
+        picked: state.blitz.selectedOpt,
+        answer: q.answer,
+        ok: state.blitz.selectedOpt === q.answer
+      });
+      state.blitz.selectedOpt = null;
+
+      if (state.blitz.idx + 1 >= state.blitz.questions.length) {
+        finishBlitz();
+      } else {
+        state.blitz.idx++;
+        renderBlitz();
+      }
+    }
+
+    function finishBlitz() {
+      if (state.blitz.stage !== "active") return;
+      stopBlitzTimers();
+      while (state.blitz.answers.length < state.blitz.questions.length) {
+        const q = state.blitz.questions[state.blitz.answers.length];
+        state.blitz.answers.push({
+          prompt: q.prompt,
+          picked: "— (час вийшов)",
+          answer: q.answer,
+          ok: false
+        });
+      }
+      state.blitz.finishedAt = Date.now();
+      const spentSec = Math.max(1, Math.round((state.blitz.finishedAt - state.blitz.startedAt) / 1000));
+      const score = state.blitz.answers.filter(a => a.ok).length;
+      const total = state.blitz.questions.length;
+      const cfg = LESSON_DATA.blitz;
+      const baseGrade = typeof cfg.gradeScale[score] === "number" ? cfg.gradeScale[score] : Math.max(4, Math.round((score / total) * 11));
+      const attemptPenalty = Math.max(0, state.blitz.attempt - 1);
+      const finalGrade = Math.max(4, baseGrade - attemptPenalty);
+
+      state.blitz.resultCode = generateVerificationCode(
+        state.level,
+        score,
+        total,
+        new Date(state.blitz.finishedAt)
+      );
+
+      const hist = Array.isArray(state.blitz.history) ? state.blitz.history.slice() : [];
+      hist.push({
+        attempt: state.blitz.attempt,
+        score,
+        total,
+        finalGrade,
+        spentSec,
+        code: state.blitz.resultCode
+      });
+      state.blitz.history = hist;
+      safeSet("blitz_history", hist);
+
+      const maxAtt = getBlitzMaxAttempts();
+      if (state.blitz.attempt < maxAtt) {
+        const cooldownSec = Number(LESSON_DATA.meta.blitzCooldownSec) || 90;
+        state.blitz.cooldownUntil = Date.now() + cooldownSec * 1000;
+        safeSet("blitz_cooldown_until", state.blitz.cooldownUntil);
+      } else {
+        state.blitz.cooldownUntil = 0;
+        safeSet("blitz_cooldown_until", 0);
+      }
+
+      state.blitz.stage = "result";
+      renderBlitz();
+
+      if (state.blitz.attempt >= maxAtt) {
+        requestBlitzResetCode(false);
+      } else {
+        startBlitzCooldownTicker();
+      }
+
+      state.blitz.liveClockId = setInterval(() => {
+        const el = document.getElementById("liveClockNow");
+        if (el) el.textContent = formatClock(new Date());
+      }, 1000);
+    }
+
+    function renderBlitzHistoryHtml() {
+      const hist = Array.isArray(state.blitz.history) ? state.blitz.history : [];
+      if (!hist.length) return "";
+      let bestGrade = 4;
+      for (let i = 0; i < hist.length; i++) {
+        if (Number(hist[i].finalGrade) > bestGrade) bestGrade = Number(hist[i].finalGrade);
+      }
+      return `
+        <div class="attempt-history-list">
+          <div style="font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:6px;display:flex;justify-content:space-between;">
+            <span>Результати твоїх спроб</span>
+            <span style="color:var(--success);">Найкраща: ${bestGrade} / 11</span>
+          </div>
+          ${hist.map(h => `
+            <div class="attempt-history-row">
+              <span><strong>Спроба #${h.attempt}</strong> · ${h.score}/${h.total} · ${formatDuration(h.spentSec)}</span>
+              <span style="font-weight:700;color:var(--accent);">${h.finalGrade} / 11</span>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderBlitzResetLockHtml() {
+      const b = state.blitz;
+      const req = b.resetReq && b.resetReq.cycle === b.resetCycle ? b.resetReq : null;
+      const status = req ? req.status : "idle";
+
+      let statusBox = "";
+      if (status === "sending") {
+        statusBox = `<div class="reset-status-box">Надсилаємо результати 3 спроб і запит на код учителю на <strong>miguel.mil.3.1.8@gmail.com</strong>...</div>`;
+      } else if (status === "sent") {
+        statusBox = `
+          <div class="reset-status-box ok">
+            ✓ Лист із даними учня (<strong>${escapeHtml(b.studentName || "Без імені")}</strong>), оцінками за 3 спроби та одноразовим PIN-кодом надіслано на пошту вчителя (${escapeHtml(req.requestId)} · ${escapeHtml(req.sentAt)}).
+          </div>
+        `;
+      } else if (status === "offline") {
+        statusBox = `<div class="reset-status-box warn">${escapeHtml(req.error)}</div>`;
+      } else if (status === "error") {
+        statusBox = `<div class="reset-status-box err">${escapeHtml(req.error)}</div>`;
+      } else {
+        statusBox = `<div class="reset-status-box warn">Код оновлення ще не надіслано на пошту вчителя.</div>`;
+      }
+
+      const showPinForm = status === "sent";
+      const showSendBtn = status === "idle" || status === "error" || status === "sending";
+
+      return `
+        <div class="reset-lock-card">
+          <div class="card-top-bar" style="margin-bottom:8px;">
+            <span class="badge warning">Ліміт вичерпано · 3 / ${getBlitzMaxAttempts()}</span>
+            <span class="badge">ID:${escapeHtml(state.deviceTag)}</span>
+          </div>
+          <h3 class="reset-lock-title">Потрібен PIN-код учителя для продовження</h3>
+          <p class="reset-lock-desc">
+            Ти використав(ла) усі ${getBlitzMaxAttempts()} спроби. Щоб почати новий цикл із 3 спроб, отримай одноразовий 6-значний PIN-код у вчителя.
+          </p>
+          ${renderBlitzHistoryHtml()}
+          ${statusBox}
+          ${showPinForm ? `
+            <label for="blitzResetPinInput" class="pin-label">Одноразовий PIN-код оновлення (6 цифр)</label>
+            <input id="blitzResetPinInput" class="text-input reset-pin-input" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="••••••">
+            <div id="blitzResetPinErr" class="pin-error hidden" role="alert"></div>
+            <button id="submitBlitzResetBtn" class="btn-primary mt-12" type="button">Оновити бліц-опитування</button>
+          ` : ""}
+          ${showSendBtn ? `
+            <button id="sendBlitzResetBtn" class="btn-secondary mt-12" type="button" ${status === "sending" ? "disabled" : ""}>
+              ${status === "sending" ? "Відправка..." : "Надіслати код учителю на пошту"}
+            </button>
+          ` : ""}
+          ${state.teacherMode ? `
+            <button id="teacherResetBlitzBtn" class="btn-ghost mt-12" type="button">Скинути спроби учню (Режим учителя)</button>
+          ` : ""}
+        </div>
+      `;
+    }
+
+    function bindBlitzLockControls() {
+      const sendBtn = document.getElementById("sendBlitzResetBtn");
+      if (sendBtn) sendBtn.onclick = () => requestBlitzResetCode(true);
+
+      const submitBtn = document.getElementById("submitBlitzResetBtn");
+      if (submitBtn) submitBtn.onclick = submitBlitzResetPin;
+
+      const pinInp = document.getElementById("blitzResetPinInput");
+      if (pinInp) {
+        pinInp.addEventListener("keydown", e => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            submitBlitzResetPin();
+          }
+        });
+      }
+
+      const teacherResetBtn = document.getElementById("teacherResetBlitzBtn");
+      if (teacherResetBtn) {
+        teacherResetBtn.onclick = () => resetBlitzForNextCycle("Спроби скинуто вчителем — доступні 3 нові спроби.");
+      }
+    }
+
+    function renderBlitz() {
+      const container = document.getElementById("blitzContainer");
+      const cfg = LESSON_DATA.blitz;
+      const b = state.blitz;
+      const maxAtt = getBlitzMaxAttempts();
+
+      if (b.stage === "intro") {
+        const isLocked = b.attempt >= maxAtt;
+        const nextAllowedSec = getBlitzAllowedSecForAttempt(b.attempt);
+        const cooldownLeft = getBlitzCooldownLeftSec();
+
+        if (isLocked) {
+          container.innerHTML = `
+            <div class="section-head">
+              <div>
+                <h2 class="section-title">${escapeHtml(cfg.title)}</h2>
+                <p class="section-sub">${escapeHtml(cfg.subtitle)}</p>
+              </div>
+            </div>
+            <div class="card">
+              <div class="meta-grid" style="margin-top:0;">
+                <div class="meta-item">
+                  <span>Учень</span>
+                  <strong>${escapeHtml(b.studentName || "Без імені")}</strong>
+                </div>
+                <div class="meta-item">
+                  <span>Використано спроб</span>
+                  <strong>${b.attempt} з ${maxAtt} (Цикл #${b.resetCycle})</strong>
+                </div>
+              </div>
+            </div>
+            ${renderBlitzResetLockHtml()}
+          `;
+          bindBlitzLockControls();
+          return;
+        }
+
+        container.innerHTML = `
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">${escapeHtml(cfg.title)}</h2>
+              <p class="section-sub">${escapeHtml(cfg.subtitle)}</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+              <span class="badge accent">${cfg.questions.length} питань</span>
+              <span class="badge warning">Ліміт: ${formatDuration(nextAllowedSec)}</span>
+              <span class="badge">Спроба: ${b.attempt + 1} / ${maxAtt}</span>
+              <span class="badge">Рівень: ${state.level}</span>
+            </div>
+            ${renderBlitzHistoryHtml()}
+            ${cooldownLeft > 0 ? `
+              <div id="blitzCooldownBox" class="cooldown-box">
+                <strong>Пауза між спробами:</strong> повтори картки у вкладці «Слова» перед наступною спробою.
+                До старту залишилось <span id="cooldownRemainBadge" class="cooldown-timer">${formatDuration(cooldownLeft)}</span>
+              </div>
+            ` : ""}
+
+            <label for="studentNameInput" style="font-size:13px; font-weight:600; color:var(--text-muted); display:block; margin-top:12px;">
+              Ім'я та прізвище учня <span style="color:var(--danger);">*</span> (обов'язково · для журналу й пошти вчителя)
+            </label>
+            <input id="studentNameInput" class="text-input" type="text" maxlength="50"
+              placeholder="Напр.: Андрій Коваленко" value="${escapeHtml(b.studentName)}">
+            <div id="studentNameError" class="name-error-msg ${b.nameError ? "" : "hidden"}" role="alert">${escapeHtml(b.nameError || "")}</div>
+
+            <button id="startBlitzBtn" class="btn-primary mt-16" type="button" ${cooldownLeft > 0 ? "disabled" : ""}>
+              ${cooldownLeft > 0
+                ? `Пауза для повторення (${formatDuration(cooldownLeft)})`
+                : (b.attempt > 0 ? `Почати спробу #${b.attempt + 1}` : "Почати бліц-зріз")}
+            </button>
+            ${state.teacherMode && b.attempt > 0 ? `
+              <button id="teacherResetBlitzBtn" class="btn-ghost mt-12" type="button">Скинути спроби учню (Режим учителя)</button>
+            ` : ""}
+          </div>
+        `;
+        const nameInput = document.getElementById("studentNameInput");
+        const nameErrEl = document.getElementById("studentNameError");
+        nameInput.oninput = () => {
+          b.studentName = nameInput.value.trim();
+          safeSet("student_name", b.studentName);
+          if (b.studentName.length >= 3 && b.nameError) {
+            b.nameError = "";
+            if (nameErrEl) nameErrEl.classList.add("hidden");
+          }
+          updateWatermark();
+        };
+        document.getElementById("startBlitzBtn").onclick = startBlitz;
+        bindBlitzLockControls();
+        if (cooldownLeft > 0) startBlitzCooldownTicker();
+        return;
+      }
+
+      if (b.stage === "active") {
+        const q = b.questions[b.idx];
+        const progressPct = (b.idx / b.questions.length) * 100;
+        const pillWarnCls = b.timeLeftSec <= 10 ? "crit" : (b.timeLeftSec <= 20 ? "warn" : "");
+        container.innerHTML = `
+          <div class="card no-copy">
+            <div class="timer-header">
+              <span class="badge accent">Питання ${b.idx + 1} з ${b.questions.length}</span>
+              <span id="blitzTimerPill" class="timer-pill ${pillWarnCls}">${formatDuration(b.timeLeftSec)}</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width:${progressPct}%;"></div>
+            </div>
+            <div class="task-sentence" style="font-size:19px; margin-bottom:6px;">
+              ${escapeHtml(q.prompt)}
+            </div>
+            <div class="quiz-option-list">
+              ${q.shuffledOptions.map(opt => `
+                <button class="quiz-opt ${b.selectedOpt === opt ? "selected" : ""}" type="button" data-blitz-opt="${escapeHtml(opt)}">
+                  <span>${escapeHtml(opt)}</span>
+                  <span class="radio-dot" aria-hidden="true"></span>
+                </button>
+              `).join("")}
+            </div>
+            <button id="nextBlitzBtn" class="btn-primary mt-16" type="button" ${b.selectedOpt ? "" : "disabled"}>
+              ${b.idx + 1 === b.questions.length ? "Завершити і отримати код" : "Далі →"}
+            </button>
+          </div>
+        `;
+        qsa(container, "[data-blitz-opt]").forEach(btn => {
+          btn.onclick = () => {
+            b.selectedOpt = btn.dataset.blitzOpt;
+            renderBlitz();
+          };
+        });
+        document.getElementById("nextBlitzBtn").onclick = submitBlitzQuestion;
+        return;
+      }
+
+      // Result screen (for showing teacher in class)
+      const score = b.answers.filter(a => a.ok).length;
+      const total = b.questions.length;
+      const baseGrade = typeof cfg.gradeScale[score] === "number" ? cfg.gradeScale[score] : Math.max(4, Math.round((score / total) * 11));
+      const attemptPenalty = Math.max(0, b.attempt - 1);
+      const finalGrade = Math.max(4, baseGrade - attemptPenalty);
+      const spentSec = Math.max(1, Math.round((b.finishedAt - b.startedAt) / 1000));
+      const gradeColor = finalGrade >= 9 ? "var(--success)" : (finalGrade >= 6 ? "var(--warning)" : "var(--danger)");
+      const isLocked = b.attempt >= maxAtt;
+      const cooldownLeft = getBlitzCooldownLeftSec();
+
+      const reviewBlockHtml = state.teacherMode
+        ? `
+          <div class="ref-accordion">
+            <div class="teacher-review-banner">
+              <span>Режим учителя · повний розбір відкрито</span>
+              <button id="lockTeacherInlineBtn" class="teacher-inline-btn" type="button">Сховати</button>
+            </div>
+            <details class="ref-box" open>
+              <summary>
+                <span>Повний розбір відповідей (${score}/${total})</span>
+                ${CHEVRON_SVG}
+              </summary>
+              <div class="ref-body">
+                ${b.answers.map((a, i) => `
+                  <div class="review-item">
+                    <div style="font-weight:600; margin-bottom:4px;">${i + 1}. ${escapeHtml(a.prompt)}</div>
+                    <div style="color:${a.ok ? "var(--success)" : "var(--danger)"}; font-weight:600;">
+                      ${a.ok ? "✓" : "✕"} Відповідь учня: ${escapeHtml(a.picked)}
+                    </div>
+                    ${!a.ok ? `<div class="muted" style="margin-top:2px;">Правильно: <strong>${escapeHtml(a.answer)}</strong></div>` : ""}
+                  </div>
+                `).join("")}
+              </div>
+            </details>
+          </div>
+        `
+        : `
+          <div class="ref-accordion">
+            <details class="ref-box" open>
+              <summary>
+                <span>Зведення за номерами (${score}/${total})</span>
+                ${CHEVRON_SVG}
+              </summary>
+              <div class="ref-body">
+                ${b.answers.map((a, i) => `
+                  <div class="review-item review-item-compact">
+                    <span class="review-q-num">Питання #${i + 1}</span>
+                    <span class="review-status ${a.ok ? "ok" : "bad"}">${a.ok ? "✓ Зараховано" : "✕ Помилка"}</span>
+                  </div>
+                `).join("")}
+                <p class="student-lock-note">Детальний розбір питань і правильних відповідей приховано для учнів.</p>
+              </div>
+            </details>
+          </div>
+          <button id="openTeacherReviewBtn" class="btn-secondary mt-12" type="button">
+            ${LOCK_SVG}
+            <span>Відкрити повний розбір (PIN учителя)</span>
+          </button>
+        `;
+
+      const bottomActionHtml = isLocked
+        ? renderBlitzResetLockHtml()
+        : `
+          ${cooldownLeft > 0 ? `
+            <div id="blitzCooldownBox" class="cooldown-box">
+              <strong>Пауза для закріплення:</strong> повтори помилкові слова у вкладці «Слова».
+              Наступна спроба (#${b.attempt + 1}, ліміт ${formatDuration(getBlitzAllowedSecForAttempt(b.attempt))}) через
+              <span id="cooldownRemainBadge" class="cooldown-timer">${formatDuration(cooldownLeft)}</span>
+            </div>
+          ` : ""}
+          <button id="retryBlitzBtn" class="btn-secondary mt-16" type="button" ${cooldownLeft > 0 ? "disabled" : ""}>
+            ${cooldownLeft > 0 ? `Повторити слова · пауза (${formatDuration(cooldownLeft)})` : `Пройти ще раз (Спроба #${b.attempt + 1})`}
+          </button>
+          ${state.teacherMode ? `
+            <button id="teacherResetBlitzBtn" class="btn-ghost mt-12" type="button">Скинути спроби учню (Режим учителя)</button>
+          ` : ""}
+        `;
+
+      container.innerHTML = `
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Результат бліц-зрізу</h2>
+            <p class="section-sub">Покажи цей екран учителю на уроці</p>
+          </div>
+        </div>
+
+        <div class="result-pass">
+          <div class="live-strip">
+            <span class="live-indicator"><span class="live-dot"></span> LIVE</span>
+            <span id="liveClockNow">${formatClock(new Date())}</span>
+          </div>
+
+          <div class="grade-hero">
+            <div class="grade-metric">
+              <div class="num" style="color:${gradeColor};">${finalGrade}</div>
+              <div class="lbl">${attemptPenalty > 0 ? `Оцінка (з 11 · −${attemptPenalty} за спробу)` : "Оцінка (з 11)"}</div>
+            </div>
+            <div class="grade-metric">
+              <div class="num">${score} / ${total}</div>
+              <div class="lbl">Балів</div>
+            </div>
+          </div>
+
+          <div class="code-box">
+            <div class="code-label">Код часу для вчителя</div>
+            <div class="code-value">${escapeHtml(b.resultCode)}</div>
+          </div>
+
+          <div class="meta-grid">
+            <div class="meta-item">
+              <span>Учень</span>
+              <strong>${escapeHtml(b.studentName || "Без імені")}</strong>
+            </div>
+            <div class="meta-item">
+              <span>Урок · Рівень</span>
+              <strong>Урок ${LESSON_DATA.meta.lessonNumber} · ${state.level}</strong>
+            </div>
+            <div class="meta-item">
+              <span>Час проходження</span>
+              <strong>${formatDuration(spentSec)}</strong>
+            </div>
+            <div class="meta-item">
+              <span>Спроба</span>
+              <strong>#${b.attempt} з ${maxAtt}</strong>
+            </div>
+          </div>
+        </div>
+
+        ${reviewBlockHtml}
+        ${bottomActionHtml}
+      `;
+
+      const openTeacherBtn = document.getElementById("openTeacherReviewBtn");
+      if (openTeacherBtn) openTeacherBtn.onclick = openPinModal;
+      const lockInlineBtn = document.getElementById("lockTeacherInlineBtn");
+      if (lockInlineBtn) {
+        lockInlineBtn.onclick = () => {
+          state.teacherMode = false;
+          applyTeacherMode();
+          showToast("Режим учителя вимкнено");
+        };
+      }
+      const retryBtn = document.getElementById("retryBlitzBtn");
+      if (retryBtn) {
+        retryBtn.onclick = () => {
+          if (getBlitzCooldownLeftSec() > 0) {
+            updateBlitzCooldownDom();
+            return;
+          }
+          stopBlitzTimers();
+          b.stage = "intro";
+          renderBlitz();
+        };
+      }
+      bindBlitzLockControls();
+      if (!isLocked && cooldownLeft > 0) startBlitzCooldownTicker();
+    }
+
+    /* ==========================================================================
+       BOOTSTRAP
+       ========================================================================== */
+    function initApp() {
+      const guard = document.getElementById("jsGuardBanner");
+      if (guard) guard.style.display = "none";
+
+      // Populate header from LESSON_DATA
+      document.title = `Іспанська · ${LESSON_DATA.meta.grade} · Урок ${LESSON_DATA.meta.lessonNumber}`;
+      document.getElementById("hdrKicker").textContent =
+        `${LESSON_DATA.meta.grade} · Урок ${LESSON_DATA.meta.lessonNumber} · Офлайн`;
+      document.getElementById("hdrTitle").textContent = LESSON_DATA.meta.title;
+
+      // Apply saved theme & level
+      applyTheme();
+      syncLevelButtons();
+
+      // Theme toggle
+      document.getElementById("themeToggle").onclick = () => {
+        state.theme = state.theme === "dark" ? "light" : "dark";
+        safeSet("theme", state.theme);
+        applyTheme();
+      };
+
+      // Teacher mode lock button & PIN modal wiring
+      const teacherBtn = document.getElementById("teacherBtn");
+      if (teacherBtn) {
+        teacherBtn.onclick = () => {
+          if (state.teacherMode) {
+            state.teacherMode = false;
+            applyTeacherMode();
+            showToast("Режим учителя вимкнено");
+          } else {
+            openPinModal();
+          }
+        };
+      }
+      const pinCloseBtn = document.getElementById("pinCloseBtn");
+      if (pinCloseBtn) pinCloseBtn.onclick = closePinModal;
+      const pinCancelBtn = document.getElementById("pinCancelBtn");
+      if (pinCancelBtn) pinCancelBtn.onclick = closePinModal;
+      const pinSubmitBtn = document.getElementById("pinSubmitBtn");
+      if (pinSubmitBtn) pinSubmitBtn.onclick = submitPinModal;
+      const pinInput = document.getElementById("pinInput");
+      if (pinInput) {
+        pinInput.addEventListener("keydown", e => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            submitPinModal();
+          }
+        });
+      }
+      const pinModal = document.getElementById("pinModalBackdrop");
+      if (pinModal) {
+        pinModal.addEventListener("click", e => {
+          if (e.target === pinModal) closePinModal();
+        });
+        pinModal.addEventListener("keydown", e => {
+          if (e.key === "Tab") {
+            const focusables = [
+              document.getElementById("pinCloseBtn"),
+              document.getElementById("pinInput"),
+              document.getElementById("pinCancelBtn"),
+              document.getElementById("pinSubmitBtn")
+            ].filter(el => el && !el.disabled);
+            if (!focusables.length) return;
+            const first = focusables[0];
+            const last = focusables[focusables.length - 1];
+            if (e.shiftKey && document.activeElement === first) {
+              e.preventDefault();
+              last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+              e.preventDefault();
+              first.focus();
+            }
+          }
+        });
+      }
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape" && pinModal && !pinModal.classList.contains("hidden")) {
+          e.preventDefault();
+          closePinModal();
+        }
+      });
+
+      // Level switcher
+      document.getElementById("lvlA0").onclick = () => setLevel("A0");
+      document.getElementById("lvlA1").onclick = () => setLevel("A1");
+
+      // Bottom navigation
+      qsa(document, ".nav-btn").forEach(btn => {
+        btn.onclick = () => setTab(btn.dataset.tab);
+      });
+
+      // Vocab view toggles
+      document.getElementById("viewGridBtn").onclick = () => {
+        state.vocabView = "grid";
+        document.getElementById("viewGridBtn").classList.add("active");
+        document.getElementById("viewSingleBtn").classList.remove("active");
+        renderVocab();
+      };
+      document.getElementById("viewSingleBtn").onclick = () => {
+        state.vocabView = "single";
+        document.getElementById("viewSingleBtn").classList.add("active");
+        document.getElementById("viewGridBtn").classList.remove("active");
+        renderVocab();
+      };
+      document.getElementById("resetCardsBtn").onclick = () => {
+        state.learnedCards.clear();
+        state.flippedCards.clear();
+        safeSet("learned", []);
+        renderVocab();
+        showToast("Прогрес карток скинуто");
+      };
+
+      // Initial renders
+      renderVocab();
+      renderReference();
+      applyTeacherMode();
+      initWatermark();
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
