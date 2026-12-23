@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#0B0E14">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
@@ -526,12 +527,22 @@
       border-color: var(--accent-border);
     }
 
+    .flip-card:not(.flipped) .flip-front {
+      z-index: 2;
+    }
+
     .flip-card:not(.flipped) .flip-back {
       pointer-events: none;
+      z-index: 1;
     }
 
     .flip-card.flipped .flip-front {
       pointer-events: none;
+      z-index: 1;
+    }
+
+    .flip-card.flipped .flip-back {
+      z-index: 2;
     }
 
     .card-top-bar {
@@ -550,8 +561,12 @@
     }
 
     .audio-btn {
-      width: 36px;
-      height: 36px;
+      width: 40px;
+      height: 40px;
+      min-width: 40px;
+      min-height: 40px;
+      position: relative;
+      z-index: 3;
       border-radius: 10px;
       background: var(--accent-soft);
       color: var(--accent);
@@ -560,6 +575,16 @@
       justify-content: center;
       flex-shrink: 0;
       transition: transform 0.12s ease, background-color 0.2s ease;
+    }
+
+    .audio-btn svg,
+    .vocab-pill-btn svg {
+      pointer-events: none;
+    }
+
+    .vocab-pill-btn.speaking {
+      border-color: var(--accent);
+      background: var(--accent-soft);
     }
 
     .audio-btn:active {
@@ -2334,35 +2359,129 @@
     const TEACHER_PIN_ROUNDS = 2000;
     const TEACHER_PIN_HASH = "415a6026336276a2b85f035d90ca88520b05cf8b3a0e6e73c70e286c288d1e60";
 
+    const DEVICE_COOKIE_NAME = "esp10_dtag";
+    let deviceTagWasNewlyGenerated = false;
+
+    function canUseDeviceCookie() {
+      try {
+        const proto = window.location && window.location.protocol ? String(window.location.protocol) : "";
+        return proto === "http:" || proto === "https:";
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function readDeviceCookie() {
+      if (!canUseDeviceCookie()) return "";
+      try {
+        const raw = document.cookie || "";
+        const parts = raw.split(";");
+        for (let i = 0; i < parts.length; i++) {
+          const p = parts[i].trim();
+          const eq = p.indexOf("=");
+          if (eq === -1) continue;
+          const k = p.slice(0, eq).trim();
+          if (k === DEVICE_COOKIE_NAME) {
+            const v = decodeURIComponent(p.slice(eq + 1).trim()).toUpperCase();
+            if (/^[A-Z0-9]{4}$/.test(v)) return v;
+          }
+        }
+      } catch (_) {}
+      return "";
+    }
+
+    function writeDeviceCookie(tag) {
+      if (!canUseDeviceCookie() || !/^[A-Z0-9]{4}$/.test(tag)) return;
+      try {
+        document.cookie = DEVICE_COOKIE_NAME + "=" + encodeURIComponent(tag) + "; max-age=31536000; path=/; SameSite=Lax";
+      } catch (_) {}
+    }
+
     function getOrCreateDeviceTag() {
+      let tag = "";
       try {
         const saved = localStorage.getItem(DEVICE_TAG_KEY);
-        if (saved && /^[A-Z0-9]{4}$/.test(saved)) return saved;
-      } catch (_) {
-        if (Object.prototype.hasOwnProperty.call(memoryStorage, DEVICE_TAG_KEY)) {
-          const memVal = memoryStorage[DEVICE_TAG_KEY];
-          if (memVal && /^[A-Z0-9]{4}$/.test(memVal)) return memVal;
-        }
+        if (saved && /^[A-Z0-9]{4}$/.test(saved)) tag = saved;
+      } catch (_) {}
+      if (!tag) {
+        tag = readDeviceCookie();
       }
-      let rnd = 0;
-      try {
-        if (window.crypto && typeof window.crypto.getRandomValues === "function" && typeof Uint32Array === "function") {
-          const arr = new Uint32Array(1);
-          window.crypto.getRandomValues(arr);
-          rnd = arr[0];
-        } else {
+      if (!tag && Object.prototype.hasOwnProperty.call(memoryStorage, DEVICE_TAG_KEY)) {
+        const memVal = memoryStorage[DEVICE_TAG_KEY];
+        if (memVal && /^[A-Z0-9]{4}$/.test(memVal)) tag = memVal;
+      }
+      if (!tag) {
+        deviceTagWasNewlyGenerated = true;
+        let rnd = 0;
+        try {
+          if (window.crypto && typeof window.crypto.getRandomValues === "function" && typeof Uint32Array === "function") {
+            const arr = new Uint32Array(1);
+            window.crypto.getRandomValues(arr);
+            rnd = arr[0];
+          } else {
+            rnd = Math.floor(Math.random() * 1679616) ^ (Date.now() & 0xffffff);
+          }
+        } catch (_) {
           rnd = Math.floor(Math.random() * 1679616) ^ (Date.now() & 0xffffff);
         }
-      } catch (_) {
-        rnd = Math.floor(Math.random() * 1679616) ^ (Date.now() & 0xffffff);
+        const num = (rnd >>> 0) % 1679616;
+        tag = padCode4(num.toString(36).toUpperCase().slice(0, 4));
       }
-      const num = (rnd >>> 0) % 1679616;
-      const tag = padCode4(num.toString(36).toUpperCase().slice(0, 4));
       memoryStorage[DEVICE_TAG_KEY] = tag;
       try {
         localStorage.setItem(DEVICE_TAG_KEY, tag);
       } catch (_) {}
+      writeDeviceCookie(tag);
       return tag;
+    }
+
+    function syncDeviceTagIndexedDb() {
+      try {
+        if (!window.indexedDB || typeof window.indexedDB.open !== "function") return;
+        const openReq = window.indexedDB.open("esp10_meta_v1", 1);
+        openReq.onerror = function() {};
+        openReq.onupgradeneeded = function(ev) {
+          try {
+            const db = ev.target.result;
+            if (!db.objectStoreNames.contains("kv")) {
+              db.createObjectStore("kv");
+            }
+          } catch (_) {}
+        };
+        openReq.onsuccess = function(ev) {
+          try {
+            const db = ev.target.result;
+            if (!db.objectStoreNames.contains("kv")) return;
+            const tx = db.transaction("kv", "readwrite");
+            tx.onerror = function() {};
+            const store = tx.objectStore("kv");
+            const getReq = store.get("deviceTag");
+            getReq.onerror = function() {};
+            getReq.onsuccess = function() {
+              try {
+                const stored = typeof getReq.result === "string" ? getReq.result.toUpperCase() : "";
+                if (
+                  stored &&
+                  /^[A-Z0-9]{4}$/.test(stored) &&
+                  deviceTagWasNewlyGenerated &&
+                  state.blitz.attempt === 0 &&
+                  !state.blitz.resetReq
+                ) {
+                  state.deviceTag = stored;
+                  deviceTagWasNewlyGenerated = false;
+                  memoryStorage[DEVICE_TAG_KEY] = stored;
+                  try { localStorage.setItem(DEVICE_TAG_KEY, stored); } catch (_) {}
+                  writeDeviceCookie(stored);
+                  updateWatermark();
+                } else {
+                  const putReq = store.put(state.deviceTag, "deviceTag");
+                  putReq.onerror = function() {};
+                }
+              } catch (_) {}
+            };
+          } catch (_) {}
+        };
+      } catch (_) {}
     }
 
     const state = {
@@ -2374,6 +2493,7 @@
       flippedCards: new Set(),
       learnedCards: new Set(safeGet("learned", [])),
       deviceTag: getOrCreateDeviceTag(),
+      deviceProfile: { deviceFp: "", deviceInfo: "" },
       teacherMode: false,            // Always resets to false on page reload
       teacherAuth: {
         failCount: 0,
@@ -2421,6 +2541,7 @@
         cooldownUntil: safeGet("blitz_cooldown_until", 0),
         cooldownTimerId: null,
         resetReq: safeGet("blitz_reset_req", null),
+        lastReport: safeGet("blitz_last_report", null),
         resetFailCount: safeGet("blitz_reset_fails", 0),
         resetLockUntil: safeGet("blitz_reset_lock_until", 0),
         allowedSec: LESSON_DATA.meta.blitzDurationSec,
@@ -2430,6 +2551,11 @@
         selectedOpt: null,
         startedAt: 0,
         finishedAt: 0,
+        tabSwitches: 0,
+        awayMs: 0,
+        awayStartedAt: 0,
+        qStartedAt: 0,
+        qTimesSec: [],
         timeLeftSec: LESSON_DATA.meta.blitzDurationSec,
         timerId: null,
         liveClockId: null,
@@ -2522,50 +2648,446 @@
     const CHEVRON_SVG = `<svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>`;
     const LOCK_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>`;
 
-    /* Web Speech API (es-ES, works offline with native OS voices) */
+    /* Speech Engine: hardened Web Speech API (es-ES) + HTML5 <audio> fallback for mobile/WebView */
     let cachedVoices = [];
+    let speechSessionId = 0;
+    let activeUtterance = null;
+    let speechWatchdogId = null;
+    let speechMaxTimerId = null;
+    let speechRetryTimerId = null;
+    let activeSpeakBtn = null;
+    let fallbackAudioEl = null;
+    let preferAudioFallback = false;
+
+    const IS_IOS_LIKE = (function () {
+      try {
+        const ua = (navigator && navigator.userAgent) ? navigator.userAgent : "";
+        const plat = (navigator && navigator.platform) ? navigator.platform : "";
+        const touchPts = (navigator && navigator.maxTouchPoints) ? navigator.maxTouchPoints : 0;
+        return /iPad|iPhone|iPod/i.test(ua) || (plat === "MacIntel" && touchPts > 1);
+      } catch (_) {
+        return false;
+      }
+    })();
+
+    function normalizeLangTag(lang) {
+      return String(lang || "").replace(/_/g, "-").trim().toLowerCase();
+    }
+
     function loadVoices() {
       try {
-        if ("speechSynthesis" in window && typeof window.speechSynthesis.getVoices === "function") {
-          cachedVoices = window.speechSynthesis.getVoices() || [];
+        if ("speechSynthesis" in window && window.speechSynthesis && typeof window.speechSynthesis.getVoices === "function") {
+          const live = window.speechSynthesis.getVoices();
+          if (live && live.length) {
+            cachedVoices = live;
+          }
         }
       } catch (_) {}
     }
+
+    function getAvailableVoices() {
+      loadVoices();
+      return cachedVoices || [];
+    }
+
+    function pickSpanishVoice(voices, targetLang) {
+      if (!voices || !voices.length) return null;
+      const targetNorm = normalizeLangTag(targetLang || "es-ES");
+      let localExact = null;
+      let localAny = null;
+      let remoteExact = null;
+      let remoteAny = null;
+
+      for (let i = 0; i < voices.length; i++) {
+        const v = voices[i];
+        if (!v || !v.lang) continue;
+        const norm = normalizeLangTag(v.lang);
+        const isExact = norm === targetNorm;
+        const isSpanish = norm === "es" || norm.indexOf("es-") === 0;
+        if (!isSpanish) continue;
+        if (v.localService) {
+          if (isExact && !localExact) localExact = v;
+          if (!localAny) localAny = v;
+        } else {
+          if (isExact && !remoteExact) remoteExact = v;
+          if (!remoteAny) remoteAny = v;
+        }
+      }
+      return localExact || localAny || remoteExact || remoteAny || null;
+    }
+
+    function splitSpeechChunks(rawText, maxLen) {
+      const limit = maxLen || 155;
+      const cleaned = String(rawText || "")
+        .replace(/\s*\/\s*/g, ", ")
+        .replace(/[\r\n]+/g, ". ")
+        .replace(/\s+/g, " ")
+        .trim();
+      if (!cleaned) return [];
+      if (cleaned.length <= limit) return [cleaned];
+
+      const chunks = [];
+      let rest = cleaned;
+      while (rest.length > limit) {
+        let cut = -1;
+        for (let i = limit; i >= Math.floor(limit * 0.45); i--) {
+          const ch = rest.charAt(i);
+          if (ch === "." || ch === "!" || ch === "?" || ch === ";") {
+            cut = i + 1;
+            break;
+          }
+        }
+        if (cut < 0) {
+          for (let i = limit; i >= Math.floor(limit * 0.45); i--) {
+            const ch = rest.charAt(i);
+            if (ch === "," || ch === ":") {
+              cut = i + 1;
+              break;
+            }
+          }
+        }
+        if (cut < 0) {
+          const sp = rest.lastIndexOf(" ", limit);
+          cut = sp > 0 ? sp : limit;
+        }
+        const part = rest.slice(0, cut).trim();
+        if (part) chunks.push(part);
+        rest = rest.slice(cut).trim();
+      }
+      if (rest) chunks.push(rest);
+      return chunks;
+    }
+
+    function canUseOnlineAudioFallback() {
+      try {
+        if (typeof Audio === "undefined") return false;
+        const proto = (window.location && window.location.protocol) ? window.location.protocol : "";
+        if (proto !== "https:" && proto !== "http:") return false;
+        if (typeof navigator !== "undefined" && navigator.onLine === false) return false;
+        return true;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function clearSpeechTimers() {
+      if (speechWatchdogId) {
+        clearTimeout(speechWatchdogId);
+        speechWatchdogId = null;
+      }
+      if (speechMaxTimerId) {
+        clearTimeout(speechMaxTimerId);
+        speechMaxTimerId = null;
+      }
+      if (speechRetryTimerId) {
+        clearTimeout(speechRetryTimerId);
+        speechRetryTimerId = null;
+      }
+    }
+
+    function clearSpeakingUi() {
+      qsa(document, ".audio-btn.speaking, .vocab-pill-btn.speaking").forEach(b => {
+        b.classList.remove("speaking");
+        b.setAttribute("aria-pressed", "false");
+      });
+      activeSpeakBtn = null;
+    }
+
+    function setSpeakingUi(btnEl) {
+      clearSpeakingUi();
+      if (btnEl) {
+        btnEl.classList.add("speaking");
+        btnEl.setAttribute("aria-pressed", "true");
+        activeSpeakBtn = btnEl;
+      }
+    }
+
+    function stopFallbackAudio() {
+      if (!fallbackAudioEl) return;
+      try {
+        fallbackAudioEl.onended = null;
+        fallbackAudioEl.onerror = null;
+        fallbackAudioEl.onplaying = null;
+        fallbackAudioEl.pause();
+        fallbackAudioEl.removeAttribute("src");
+        fallbackAudioEl.load();
+      } catch (_) {}
+    }
+
+    function stopSpanishPlayback(cancelNative) {
+      speechSessionId += 1;
+      clearSpeechTimers();
+      stopFallbackAudio();
+      activeUtterance = null;
+      if (cancelNative) {
+        try {
+          if ("speechSynthesis" in window && window.speechSynthesis) {
+            if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+              window.speechSynthesis.cancel();
+            }
+          }
+        } catch (_) {}
+      }
+      clearSpeakingUi();
+    }
+
+    function buildFallbackTtsUrl(chunk, endpointIdx, langTag) {
+      const tl = encodeURIComponent(langTag || "es-ES");
+      const q = encodeURIComponent(chunk);
+      if (endpointIdx === 0) {
+        return "https://translate.google.com/translate_tts?ie=UTF-8&tl=" + tl + "&client=tw-ob&q=" + q;
+      }
+      return "https://translate.googleapis.com/translate_tts?client=gtx&ie=UTF-8&tl=" + tl + "&q=" + q;
+    }
+
+    function playOnlineAudioChunks(chunks, btnEl, sid, langTag, onFail) {
+      if (sid !== speechSessionId) return;
+      if (!canUseOnlineAudioFallback()) {
+        if (onFail) onFail("offline");
+        return;
+      }
+      if (!fallbackAudioEl) {
+        fallbackAudioEl = new Audio();
+        fallbackAudioEl.preload = "none";
+      }
+      setSpeakingUi(btnEl);
+
+      function playIdx(idx, endpointIdx) {
+        if (sid !== speechSessionId) return;
+        if (idx >= chunks.length) {
+          clearSpeechTimers();
+          clearSpeakingUi();
+          return;
+        }
+        clearSpeechTimers();
+        const chunk = chunks[idx];
+        const url = buildFallbackTtsUrl(chunk, endpointIdx, langTag);
+        let settled = false;
+
+        const handleChunkError = (reason) => {
+          if (settled || sid !== speechSessionId) return;
+          settled = true;
+          clearSpeechTimers();
+          if (reason === "NotAllowedError") {
+            preferAudioFallback = true;
+            clearSpeakingUi();
+            showToast("Натисніть кнопку ще раз — увімкнено резервне озвучення");
+            return;
+          }
+          if (endpointIdx === 0) {
+            playIdx(idx, 1);
+            return;
+          }
+          stopFallbackAudio();
+          clearSpeakingUi();
+          if (onFail) onFail(reason || "audio-error");
+        };
+
+        fallbackAudioEl.onplaying = () => {
+          if (sid !== speechSessionId) return;
+          if (speechWatchdogId) {
+            clearTimeout(speechWatchdogId);
+            speechWatchdogId = null;
+          }
+        };
+        fallbackAudioEl.onended = () => {
+          if (settled || sid !== speechSessionId) return;
+          settled = true;
+          playIdx(idx + 1, 0);
+        };
+        fallbackAudioEl.onerror = () => handleChunkError("media-error");
+
+        speechWatchdogId = setTimeout(() => {
+          handleChunkError("timeout");
+        }, 6000);
+
+        try {
+          fallbackAudioEl.src = url;
+          const playPromise = fallbackAudioEl.play();
+          if (playPromise && typeof playPromise.then === "function") {
+            playPromise.then(null, err => {
+              const name = (err && err.name) ? String(err.name) : "play-rejected";
+              handleChunkError(name);
+            });
+          }
+        } catch (err) {
+          handleChunkError((err && err.name) ? String(err.name) : "play-throw");
+        }
+      }
+
+      playIdx(0, 0);
+    }
+
+    function speakWithNativeTts(chunks, btnEl, sid, targetLang, spanishVoice, allowFallback) {
+      const synth = window.speechSynthesis;
+      const wasBusy = Boolean(synth.speaking || synth.pending);
+      if (wasBusy) {
+        try { synth.cancel(); } catch (_) {}
+      }
+      try {
+        if (synth.paused && typeof synth.resume === "function") {
+          synth.resume();
+        }
+      } catch (_) {}
+
+      setSpeakingUi(btnEl);
+
+      function triggerFallbackOrHint(reason) {
+        if (sid !== speechSessionId) return;
+        clearSpeechTimers();
+        activeUtterance = null;
+        try {
+          if (synth.speaking || synth.pending) synth.cancel();
+        } catch (_) {}
+        preferAudioFallback = true;
+        if (allowFallback && canUseOnlineAudioFallback()) {
+          playOnlineAudioChunks(chunks, btnEl, sid, targetLang, () => {
+            showToast("Не вдалося озвучити. Перевірте звук на телефоні або інтернет.");
+          });
+          return;
+        }
+        clearSpeakingUi();
+        showToast(reason === "no-voice"
+          ? "На телефоні немає іспанського голосу (es-ES). Перевірте інтернет для резервного озвучення."
+          : "Озвучення не спрацювало. Перевірте гучність та режим без звуку на телефоні.");
+      }
+
+      function speakChunk(idx, useShortDelay) {
+        if (sid !== speechSessionId) return;
+        if (idx >= chunks.length) {
+          clearSpeechTimers();
+          activeUtterance = null;
+          clearSpeakingUi();
+          return;
+        }
+
+        const chunk = chunks[idx];
+        const utter = new SpeechSynthesisUtterance(chunk);
+        utter.rate = 0.92;
+        utter.volume = 1;
+        if (spanishVoice) {
+          utter.voice = spanishVoice;
+          utter.lang = normalizeLangTag(spanishVoice.lang) || targetLang;
+        } else {
+          utter.lang = targetLang;
+        }
+        activeUtterance = utter;
+
+        let started = false;
+        let finished = false;
+
+        utter.onstart = () => {
+          if (sid !== speechSessionId) return;
+          started = true;
+          if (speechWatchdogId) {
+            clearTimeout(speechWatchdogId);
+            speechWatchdogId = null;
+          }
+        };
+
+        utter.onend = () => {
+          if (sid !== speechSessionId || finished) return;
+          finished = true;
+          clearSpeechTimers();
+          activeUtterance = null;
+          speakChunk(idx + 1, false);
+        };
+
+        utter.onerror = (ev) => {
+          if (sid !== speechSessionId || finished) return;
+          finished = true;
+          clearSpeechTimers();
+          activeUtterance = null;
+          const errCode = (ev && ev.error) ? String(ev.error) : "";
+          if (errCode === "canceled" || errCode === "interrupted") {
+            clearSpeakingUi();
+            return;
+          }
+          triggerFallbackOrHint(errCode || "tts-error");
+        };
+
+        const doSpeak = () => {
+          if (sid !== speechSessionId || finished) return;
+          try {
+            if (synth.paused && typeof synth.resume === "function") synth.resume();
+            synth.speak(utter);
+          } catch (_) {
+            triggerFallbackOrHint("speak-throw");
+            return;
+          }
+          speechWatchdogId = setTimeout(() => {
+            if (sid !== speechSessionId || started || finished) return;
+            if (!synth.speaking) {
+              triggerFallbackOrHint("silent-timeout");
+            }
+          }, 1300);
+          speechMaxTimerId = setTimeout(() => {
+            if (sid !== speechSessionId || finished) return;
+            finished = true;
+            activeUtterance = null;
+            clearSpeakingUi();
+          }, Math.max(6000, chunk.length * 140));
+        };
+
+        if (useShortDelay) {
+          speechRetryTimerId = setTimeout(doSpeak, 60);
+        } else {
+          doSpeak();
+        }
+      }
+
+      speakChunk(0, wasBusy && !IS_IOS_LIKE);
+    }
+
     try {
-      if ("speechSynthesis" in window) {
+      if ("speechSynthesis" in window && window.speechSynthesis) {
         loadVoices();
+        if (typeof window.speechSynthesis.addEventListener === "function") {
+          window.speechSynthesis.addEventListener("voiceschanged", loadVoices);
+        }
         window.speechSynthesis.onvoiceschanged = loadVoices;
       }
+      window.addEventListener("pagehide", () => stopSpanishPlayback(true));
     } catch (_) {}
 
     function speakSpanish(text, btnEl) {
-      if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") {
-        showToast("Озвучення не підтримується цим браузером");
+      const chunks = splitSpeechChunks(text, 155);
+      if (!chunks.length) return;
+
+      if (btnEl && activeSpeakBtn === btnEl) {
+        stopSpanishPlayback(true);
         return;
       }
-      try {
-        window.speechSynthesis.cancel();
-        const voices = (typeof window.speechSynthesis.getVoices === "function" ? window.speechSynthesis.getVoices() : null) || cachedVoices;
-        const targetLang = LESSON_DATA.meta.speechLang || "es-ES";
-        const voice =
-          voices.find(v => v.lang && v.lang.toLowerCase() === targetLang.toLowerCase()) ||
-          voices.find(v => v.lang && v.lang.toLowerCase().indexOf("es") === 0);
 
-        const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = targetLang;
-        utter.rate = 0.92;
-        if (voice) utter.voice = voice;
+      const targetLang = LESSON_DATA.meta.speechLang || "es-ES";
+      const hasNativeTts = ("speechSynthesis" in window) && Boolean(window.speechSynthesis) &&
+        typeof SpeechSynthesisUtterance !== "undefined" &&
+        typeof window.speechSynthesis.speak === "function";
+      const voices = hasNativeTts ? getAvailableVoices() : [];
+      const spanishVoice = hasNativeTts ? pickSpanishVoice(voices, targetLang) : null;
+      const missingSpanishPack = hasNativeTts && voices.length > 0 && !spanishVoice;
+      const onlineAudioOk = canUseOnlineAudioFallback();
 
-        qsa(document, ".audio-btn.speaking").forEach(b => b.classList.remove("speaking"));
-        if (btnEl) {
-          btnEl.classList.add("speaking");
-          utter.onend = () => btnEl.classList.remove("speaking");
-          utter.onerror = () => btnEl.classList.remove("speaking");
-        }
-        window.speechSynthesis.speak(utter);
-      } catch (_) {
-        showToast("Не вдалося відтворити звук");
+      stopSpanishPlayback(false);
+      const sid = speechSessionId;
+
+      if (onlineAudioOk && (!hasNativeTts || preferAudioFallback || missingSpanishPack)) {
+        playOnlineAudioChunks(chunks, btnEl, sid, targetLang, () => {
+          if (hasNativeTts && !preferAudioFallback) {
+            speakWithNativeTts(chunks, btnEl, sid, targetLang, spanishVoice, false);
+          } else {
+            showToast("Не вдалося озвучити. Перевірте звук на телефоні або інтернет.");
+          }
+        });
+        return;
       }
+
+      if (hasNativeTts) {
+        speakWithNativeTts(chunks, btnEl, sid, targetLang, spanishVoice, true);
+        return;
+      }
+
+      showToast("Озвучення недоступне офлайн у цьому браузері. Підключіть інтернет або відкрийте в Chrome/Safari.");
     }
 
     function formatClock(dateObj) {
@@ -3088,8 +3610,9 @@
 
       qsa(container, "[data-speak]").forEach(btn => {
         btn.addEventListener("click", e => {
+          e.preventDefault();
           e.stopPropagation();
-          speakSpanish(btn.dataset.speak, btn);
+          speakSpanish(btn.getAttribute("data-speak") || btn.dataset.speak, btn);
         });
       });
 
@@ -3167,7 +3690,11 @@
       `;
 
       qsa(el, "[data-ref-speak]").forEach(btn => {
-        btn.addEventListener("click", () => speakSpanish(btn.dataset.refSpeak, btn));
+        btn.addEventListener("click", e => {
+          e.preventDefault();
+          e.stopPropagation();
+          speakSpanish(btn.getAttribute("data-ref-speak") || btn.dataset.refSpeak, btn);
+        });
       });
     }
 
@@ -3905,6 +4432,195 @@
       stopBlitzCooldownTicker();
     }
 
+    function parseUaOsAndBrowser(ua) {
+      const s = String(ua || "");
+      let os = "Unknown OS";
+      if (/iPhone/i.test(s)) {
+        const m = s.match(/OS ([0-9_]+)/i);
+        os = "iPhone" + (m ? " iOS " + m[1].replace(/_/g, ".") : "");
+      } else if (/iPad/i.test(s)) {
+        const m = s.match(/OS ([0-9_]+)/i);
+        os = "iPad" + (m ? " iPadOS " + m[1].replace(/_/g, ".") : "");
+      } else if (/Android/i.test(s)) {
+        const mVer = s.match(/Android\s+([0-9.]+)/i);
+        const mMod = s.match(/Android[^;)]*;\s*([^;)]+?)(?:\s+Build\/|\)|;)/i);
+        os = "Android" + (mVer ? " " + mVer[1] : "");
+        if (mMod && mMod[1] && mMod[1].trim().length <= 36) {
+          const mod = mMod[1].trim();
+          if (mod !== "K") os += " · " + mod;
+        }
+      } else if (/Windows NT/i.test(s)) {
+        os = "Windows";
+      } else if (/Mac OS X/i.test(s)) {
+        os = "macOS";
+      } else if (/Linux/i.test(s)) {
+        os = "Linux";
+      }
+
+      let br = "Browser";
+      if (/SamsungBrowser\/([0-9.]+)/i.test(s)) br = "Samsung Internet";
+      else if (/Telegram/i.test(s)) br = "Telegram WebView";
+      else if (/Viber/i.test(s)) br = "Viber WebView";
+      else if (/CriOS\/([0-9.]+)/i.test(s)) br = "Chrome iOS";
+      else if (/FxiOS\/([0-9.]+)/i.test(s)) br = "Firefox iOS";
+      else if (/Firefox\/([0-9.]+)/i.test(s)) br = "Firefox";
+      else if (/EdgA?\/([0-9.]+)/i.test(s)) br = "Edge";
+      else if (/OPR\/|OPT\//i.test(s)) br = "Opera";
+      else if (/Chrome\/([0-9.]+)/i.test(s)) br = "Chrome";
+      else if (/Safari\//i.test(s)) br = "Safari";
+
+      return os + " · " + br;
+    }
+
+    function collectDeviceProfile() {
+      let minS = 0;
+      let maxS = 0;
+      let cd = 0;
+      let dpr = 100;
+      let hc = 0;
+      let dm = 0;
+      let mtp = 0;
+      let tz = "";
+      let lang = "";
+      let ua = "";
+      let glVendor = "";
+      let glRenderer = "";
+      let canvasHash = "";
+
+      try {
+        const sw = window.screen && window.screen.width ? Number(window.screen.width) : 0;
+        const sh = window.screen && window.screen.height ? Number(window.screen.height) : 0;
+        minS = Math.min(sw, sh);
+        maxS = Math.max(sw, sh);
+        cd = window.screen && window.screen.colorDepth ? Number(window.screen.colorDepth) : 0;
+      } catch (_) {}
+      try {
+        dpr = Math.round(((window.devicePixelRatio || 1) * 100));
+      } catch (_) {}
+      try {
+        hc = navigator && navigator.hardwareConcurrency ? Number(navigator.hardwareConcurrency) : 0;
+        dm = navigator && navigator.deviceMemory ? Number(navigator.deviceMemory) : 0;
+        mtp = navigator && navigator.maxTouchPoints ? Number(navigator.maxTouchPoints) : 0;
+        lang = navigator && navigator.language ? String(navigator.language) : "";
+        ua = navigator && navigator.userAgent ? String(navigator.userAgent) : "";
+      } catch (_) {}
+      try {
+        tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+      } catch (_) {}
+
+      try {
+        const c = document.createElement("canvas");
+        const gl = c.getContext("webgl") || c.getContext("experimental-webgl");
+        if (gl) {
+          const dbg = gl.getExtension("WEBGL_debug_renderer_info");
+          if (dbg) {
+            glVendor = String(gl.getParameter(dbg.UNMASKED_VENDOR_WEBGL) || "").slice(0, 64);
+            glRenderer = String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || "").slice(0, 96);
+          } else {
+            glVendor = String(gl.getParameter(gl.VENDOR) || "").slice(0, 64);
+            glRenderer = String(gl.getParameter(gl.RENDERER) || "").slice(0, 96);
+          }
+          const lose = gl.getExtension("WEBGL_lose_context");
+          if (lose && typeof lose.loseContext === "function") lose.loseContext();
+        }
+      } catch (_) {}
+
+      try {
+        const cv = document.createElement("canvas");
+        cv.width = 120;
+        cv.height = 28;
+        const ctx = cv.getContext("2d");
+        if (ctx) {
+          ctx.fillStyle = "#1e293b";
+          ctx.fillRect(0, 0, 120, 28);
+          ctx.fillStyle = "#f59e0b";
+          ctx.beginPath();
+          ctx.arc(100, 14, 8, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "14px sans-serif";
+          ctx.fillText("Ñáéíóú10", 6, 19);
+          canvasHash = sha256Hex(cv.toDataURL()).slice(0, 12);
+        }
+      } catch (_) {}
+
+      const rawSignals = [
+        minS + "x" + maxS,
+        cd,
+        dpr,
+        hc,
+        dm,
+        mtp,
+        tz,
+        lang,
+        glVendor,
+        glRenderer,
+        canvasHash
+      ].join("|");
+      const deviceFp = "FP-" + sha256Hex(rawSignals).slice(0, 8).toUpperCase();
+      const dprLabel = Math.round(dpr / 10) / 10;
+      const deviceInfo = (parseUaOsAndBrowser(ua) + " · " + minS + "x" + maxS + "@" + dprLabel + "x").slice(0, 140);
+      return { deviceFp: deviceFp, deviceInfo: deviceInfo };
+    }
+
+    function enrichDeviceModelHint() {
+      try {
+        if (!navigator || !navigator.userAgentData || typeof navigator.userAgentData.getHighEntropyValues !== "function") return;
+        navigator.userAgentData.getHighEntropyValues(["model", "platformVersion"])
+          .then(vals => {
+            if (!vals || !state.deviceProfile) return;
+            const model = vals.model ? String(vals.model).trim().slice(0, 40) : "";
+            const ver = vals.platformVersion ? String(vals.platformVersion).trim().slice(0, 16) : "";
+            if (!model) return;
+            const cur = String(state.deviceProfile.deviceInfo || "");
+            if (cur.indexOf(model) === -1) {
+              const extra = model + (ver ? " (v" + ver + ")" : "");
+              state.deviceProfile.deviceInfo = (extra + " · " + cur).slice(0, 140);
+            }
+          })
+          .catch(() => {});
+      } catch (_) {}
+    }
+
+    function getBlitzClientOrigin() {
+      try {
+        if (window.location && window.location.origin && window.location.origin !== "null") {
+          return String(window.location.origin).slice(0, 120);
+        }
+        return String(window.location && window.location.hostname ? window.location.hostname : "").slice(0, 120);
+      } catch (_) {
+        return "";
+      }
+    }
+
+    function markBlitzAwayStart() {
+      if (state.blitz.stage !== "active") return;
+      if (!state.blitz.awayStartedAt) {
+        state.blitz.awayStartedAt = Date.now();
+        state.blitz.tabSwitches = (Number(state.blitz.tabSwitches) || 0) + 1;
+      }
+    }
+
+    function markBlitzAwayEnd() {
+      if (state.blitz.awayStartedAt > 0) {
+        state.blitz.awayMs = (Number(state.blitz.awayMs) || 0) + Math.max(0, Date.now() - state.blitz.awayStartedAt);
+        state.blitz.awayStartedAt = 0;
+      }
+    }
+
+    function onBlitzVisibilityChange() {
+      if (document.hidden) markBlitzAwayStart();
+      else markBlitzAwayEnd();
+    }
+
+    function onBlitzWindowBlur() {
+      markBlitzAwayStart();
+    }
+
+    function onBlitzWindowFocus() {
+      markBlitzAwayEnd();
+    }
+
     function getBlitzMaxAttempts() {
       return Number(LESSON_DATA.meta.blitzMaxAttempts) || 3;
     }
@@ -3969,6 +4685,12 @@
       state.blitz.answers = [];
       state.blitz.selectedOpt = null;
       state.blitz.resetReq = null;
+      state.blitz.lastReport = null;
+      state.blitz.tabSwitches = 0;
+      state.blitz.awayMs = 0;
+      state.blitz.awayStartedAt = 0;
+      state.blitz.qStartedAt = 0;
+      state.blitz.qTimesSec = [];
       state.blitz.resetFailCount = 0;
       state.blitz.resetLockUntil = 0;
       state.blitz.resetCycle = (Number(state.blitz.resetCycle) || 1) + 1;
@@ -3978,6 +4700,7 @@
       safeSet("blitz_history", []);
       safeSet("blitz_cooldown_until", 0);
       safeSet("blitz_reset_req", null);
+      safeSet("blitz_last_report", null);
       safeSet("blitz_reset_fails", 0);
       safeSet("blitz_reset_lock_until", 0);
       safeSet("blitz_reset_cycle", state.blitz.resetCycle);
@@ -4081,12 +4804,17 @@
       if (state.tab === "blitz" && b.stage !== "active") renderBlitz();
 
       const transport = getBlitzResetTransport();
+      const profile = state.deviceProfile || { deviceFp: "", deviceInfo: "" };
       const payload = {
+        eventType: "reset_request",
         lessonNumber: Number(LESSON_DATA.meta.lessonNumber),
         lessonTitle: String(LESSON_DATA.meta.title || ""),
         studentName: String(b.studentName || "").trim(),
         level: state.level,
         deviceTag: state.deviceTag,
+        deviceFp: String(profile.deviceFp || ""),
+        deviceInfo: String(profile.deviceInfo || ""),
+        clientOrigin: getBlitzClientOrigin(),
         resetCycle: Number(b.resetCycle) || 1,
         bestGrade,
         lastGrade,
@@ -4115,6 +4843,7 @@
               status: "sent",
               pinHash: String(res.data.pinHash),
               requestId: String(res.data.requestId || ""),
+              receiptId: String(res.data.receiptId || ""),
               sentAt: formatClock(new Date()),
               error: ""
             };
@@ -4152,6 +4881,173 @@
           };
           safeSet("blitz_reset_req", b.resetReq);
           if (state.tab === "blitz" && b.stage !== "active") renderBlitz();
+        });
+    }
+
+    function renderBlitzAttemptSyncHtml() {
+      const b = state.blitz;
+      const rep = b.lastReport && b.lastReport.cycle === b.resetCycle && b.lastReport.attempt === b.attempt
+        ? b.lastReport
+        : null;
+      const status = rep ? rep.status : "idle";
+      if (status === "sending") {
+        return `<div id="blitzAttemptSyncBox" class="reset-status-box mt-12">Автоматично фіксуємо спробу #${b.attempt} у журналі вчителя...</div>`;
+      }
+      if (status === "sent") {
+        const rec = rep.receiptId ? ` (${escapeHtml(rep.receiptId)} · ${escapeHtml(rep.sentAt || "")})` : "";
+        return `<div id="blitzAttemptSyncBox" class="reset-status-box ok mt-12">✓ Спробу #${b.attempt} автоматично записано в журнал учителя${rec}.</div>`;
+      }
+      if (status === "offline") {
+        return `<div id="blitzAttemptSyncBox" class="reset-status-box warn mt-12">${escapeHtml(rep.error || "Офлайн-режим: спроба збережена локально.")}</div>`;
+      }
+      if (status === "error") {
+        return `
+          <div id="blitzAttemptSyncBox" class="mt-12">
+            <div class="reset-status-box err">${escapeHtml(rep.error || "Не вдалося надіслати результат спроби.")}</div>
+            <button id="retryAttemptReportBtn" class="btn-secondary mt-12" type="button">Повторити відправку результату</button>
+          </div>
+        `;
+      }
+      return `<div id="blitzAttemptSyncBox"></div>`;
+    }
+
+    function bindAttemptRetryBtn() {
+      const retrySyncBtn = document.getElementById("retryAttemptReportBtn");
+      if (retrySyncBtn) {
+        retrySyncBtn.onclick = () => {
+          const hist = Array.isArray(state.blitz.history) ? state.blitz.history : [];
+          if (hist.length) reportBlitzAttempt(hist[hist.length - 1], true);
+        };
+      }
+    }
+
+    function updateBlitzAttemptSyncDom() {
+      const maxAtt = getBlitzMaxAttempts();
+      if (state.tab !== "blitz" || state.blitz.stage !== "result" || state.blitz.attempt >= maxAtt) return;
+      const cur = document.getElementById("blitzAttemptSyncBox");
+      if (!cur) return;
+      const wrap = document.createElement("div");
+      wrap.innerHTML = renderBlitzAttemptSyncHtml();
+      const next = wrap.firstElementChild;
+      if (next && cur.parentNode) {
+        cur.parentNode.replaceChild(next, cur);
+        bindAttemptRetryBtn();
+      }
+    }
+
+    function reportBlitzAttempt(attemptEntry, isManualRetry) {
+      const b = state.blitz;
+      if (!attemptEntry) return;
+      if (b.lastReport && b.lastReport.cycle === b.resetCycle && b.lastReport.attempt === attemptEntry.attempt) {
+        if (b.lastReport.status === "sent") return;
+        if (!isManualRetry && b.lastReport.status === "sending") return;
+      }
+
+      if (!canSendResetEmail()) {
+        b.lastReport = {
+          cycle: b.resetCycle,
+          attempt: attemptEntry.attempt,
+          status: "offline",
+          receiptId: "",
+          sentAt: "",
+          error: "Офлайн-режим: автоматична передача результатів працює лише в онлайн-версії сайту."
+        };
+        safeSet("blitz_last_report", b.lastReport);
+        updateBlitzAttemptSyncDom();
+        return;
+      }
+
+      b.lastReport = {
+        cycle: b.resetCycle,
+        attempt: attemptEntry.attempt,
+        status: "sending",
+        receiptId: "",
+        sentAt: "",
+        error: ""
+      };
+      safeSet("blitz_last_report", b.lastReport);
+      updateBlitzAttemptSyncDom();
+
+      const hist = Array.isArray(b.history) ? b.history.slice(-getBlitzMaxAttempts()) : [attemptEntry];
+      let bestGrade = 4;
+      for (let i = 0; i < hist.length; i++) {
+        if (Number(hist[i].finalGrade) > bestGrade) bestGrade = Number(hist[i].finalGrade);
+      }
+      const lastGrade = hist.length ? Number(hist[hist.length - 1].finalGrade) : Number(attemptEntry.finalGrade || 4);
+      const transport = getBlitzResetTransport();
+      const targetUrl = transport.mode === "worker" ? "/api/blitz-attempt" : transport.url;
+      const profile = state.deviceProfile || { deviceFp: "", deviceInfo: "" };
+
+      const payload = {
+        eventType: "attempt",
+        lessonNumber: Number(LESSON_DATA.meta.lessonNumber),
+        lessonTitle: String(LESSON_DATA.meta.title || ""),
+        studentName: String(b.studentName || "").trim(),
+        level: state.level,
+        deviceTag: state.deviceTag,
+        deviceFp: String(profile.deviceFp || ""),
+        deviceInfo: String(profile.deviceInfo || ""),
+        clientOrigin: getBlitzClientOrigin(),
+        resetCycle: Number(b.resetCycle) || 1,
+        bestGrade,
+        lastGrade,
+        attempt: attemptEntry,
+        attempts: hist
+      };
+
+      fetch(targetUrl, {
+        method: "POST",
+        headers: { "Content-Type": transport.contentType },
+        body: JSON.stringify(payload),
+        redirect: "follow"
+      })
+        .then(resp =>
+          resp.text()
+            .catch(() => "")
+            .then(txt => {
+              let data = null;
+              try { data = txt ? JSON.parse(txt) : null; } catch (_) { data = null; }
+              return { ok: resp.ok, status: resp.status, data };
+            })
+        )
+        .then(res => {
+          if (res.ok && res.data && res.data.ok) {
+            b.lastReport = {
+              cycle: b.resetCycle,
+              attempt: attemptEntry.attempt,
+              status: "sent",
+              receiptId: String(res.data.receiptId || ""),
+              sentAt: formatClock(new Date()),
+              error: ""
+            };
+            safeSet("blitz_last_report", b.lastReport);
+          } else {
+            const errMsg = (res.data && res.data.message)
+              ? String(res.data.message)
+              : `Помилка передачі результату (HTTP ${res.status || 0}).`;
+            b.lastReport = {
+              cycle: b.resetCycle,
+              attempt: attemptEntry.attempt,
+              status: "error",
+              receiptId: "",
+              sentAt: "",
+              error: errMsg
+            };
+            safeSet("blitz_last_report", b.lastReport);
+          }
+          updateBlitzAttemptSyncDom();
+        })
+        .catch(() => {
+          b.lastReport = {
+            cycle: b.resetCycle,
+            attempt: attemptEntry.attempt,
+            status: "error",
+            receiptId: "",
+            sentAt: "",
+            error: "Немає інтернету або сервер журналу недоступний."
+          };
+          safeSet("blitz_last_report", b.lastReport);
+          updateBlitzAttemptSyncDom();
         });
     }
 
@@ -4252,6 +5148,11 @@
       b.answers = [];
       b.selectedOpt = null;
       b.startedAt = Date.now();
+      b.tabSwitches = 0;
+      b.awayMs = 0;
+      b.awayStartedAt = 0;
+      b.qStartedAt = b.startedAt;
+      b.qTimesSec = [];
       b.allowedSec = allowedSec;
       b.timeLeftSec = allowedSec;
       renderBlitz();
@@ -4275,6 +5176,10 @@
     function submitBlitzQuestion() {
       if (!state.blitz.selectedOpt || state.blitz.stage !== "active") return;
       const q = state.blitz.questions[state.blitz.idx];
+      const qNow = Date.now();
+      const qSpent = state.blitz.qStartedAt > 0 ? Math.max(0, Math.round((qNow - state.blitz.qStartedAt) / 1000)) : 0;
+      state.blitz.qTimesSec.push(qSpent);
+      state.blitz.qStartedAt = qNow;
       state.blitz.answers.push({
         prompt: q.prompt,
         picked: state.blitz.selectedOpt,
@@ -4303,10 +5208,21 @@
           ok: false
         });
       }
+      markBlitzAwayEnd();
       state.blitz.finishedAt = Date.now();
       const spentSec = Math.max(1, Math.round((state.blitz.finishedAt - state.blitz.startedAt) / 1000));
       const score = state.blitz.answers.filter(a => a.ok).length;
       const total = state.blitz.questions.length;
+      while (state.blitz.qTimesSec.length < total) {
+        state.blitz.qTimesSec.push(0);
+      }
+      const wrongIdx = [];
+      for (let wi = 0; wi < state.blitz.answers.length; wi++) {
+        if (!state.blitz.answers[wi].ok) wrongIdx.push(wi + 1);
+      }
+      const tabSwitches = Math.max(0, Number(state.blitz.tabSwitches) || 0);
+      const awaySec = Math.max(0, Math.round((Number(state.blitz.awayMs) || 0) / 1000));
+
       const cfg = LESSON_DATA.blitz;
       const baseGrade = typeof cfg.gradeScale[score] === "number" ? cfg.gradeScale[score] : Math.max(4, Math.round((score / total) * 11));
       const attemptPenalty = Math.max(0, state.blitz.attempt - 1);
@@ -4319,15 +5235,21 @@
         new Date(state.blitz.finishedAt)
       );
 
-      const hist = Array.isArray(state.blitz.history) ? state.blitz.history.slice() : [];
-      hist.push({
+      const attemptEntry = {
         attempt: state.blitz.attempt,
         score,
         total,
         finalGrade,
         spentSec,
-        code: state.blitz.resultCode
-      });
+        code: state.blitz.resultCode,
+        tabSwitches,
+        awaySec,
+        qTimes: state.blitz.qTimesSec.slice(0, total),
+        wrongIdx
+      };
+
+      const hist = Array.isArray(state.blitz.history) ? state.blitz.history.slice() : [];
+      hist.push(attemptEntry);
       state.blitz.history = hist;
       safeSet("blitz_history", hist);
 
@@ -4347,6 +5269,7 @@
       if (state.blitz.attempt >= maxAtt) {
         requestBlitzResetCode(false);
       } else {
+        reportBlitzAttempt(attemptEntry, false);
         startBlitzCooldownTicker();
       }
 
@@ -4390,7 +5313,7 @@
       } else if (status === "sent") {
         statusBox = `
           <div class="reset-status-box ok">
-            ✓ Лист із даними учня (<strong>${escapeHtml(b.studentName || "Без імені")}</strong>), оцінками за 3 спроби та одноразовим PIN-кодом надіслано на пошту вчителя (${escapeHtml(req.requestId)} · ${escapeHtml(req.sentAt)}).
+            ✓ Лист із даними учня (<strong>${escapeHtml(b.studentName || "Без імені")}</strong>), оцінками за 3 спроби та одноразовим PIN-кодом надіслано на пошту вчителя (${escapeHtml(req.requestId)}${req.receiptId && req.receiptId !== req.requestId ? " · " + escapeHtml(req.receiptId) : ""} · ${escapeHtml(req.sentAt)}).
           </div>
         `;
       } else if (status === "offline") {
@@ -4654,6 +5577,7 @@
       const bottomActionHtml = isLocked
         ? renderBlitzResetLockHtml()
         : `
+          ${renderBlitzAttemptSyncHtml()}
           ${cooldownLeft > 0 ? `
             <div id="blitzCooldownBox" class="cooldown-box">
               <strong>Пауза для закріплення:</strong> повтори помилкові слова у вкладці «Слова».
@@ -4673,7 +5597,7 @@
         <div class="section-head">
           <div>
             <h2 class="section-title">Результат бліц-зрізу</h2>
-            <p class="section-sub">Покажи цей екран учителю на уроці</p>
+            <p class="section-sub">Результат автоматично фіксується в журналі вчителя</p>
           </div>
         </div>
 
@@ -4746,6 +5670,7 @@
         };
       }
       bindBlitzLockControls();
+      if (!isLocked) bindAttemptRetryBtn();
       if (!isLocked && cooldownLeft > 0) startBlitzCooldownTicker();
     }
 
@@ -4863,6 +5788,14 @@
         renderVocab();
         showToast("Прогрес карток скинуто");
       };
+
+      // Anti-fraud device passport, IDB backup, and tab-switch telemetry
+      state.deviceProfile = collectDeviceProfile();
+      enrichDeviceModelHint();
+      syncDeviceTagIndexedDb();
+      document.addEventListener("visibilitychange", onBlitzVisibilityChange);
+      window.addEventListener("blur", onBlitzWindowBlur);
+      window.addEventListener("focus", onBlitzWindowFocus);
 
       // Initial renders
       renderVocab();
